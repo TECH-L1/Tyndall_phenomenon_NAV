@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Volumetric Beam Navigation — Progress 001</title>
+  <style>
+    body{font-family:system-ui,sans-serif;max-width:1100px;margin:auto;padding:32px;background:#0d1117;color:#e6edf3;line-height:1.6}
+    h1,h2{color:#f0f6fc} h1{margin-bottom:4px}.sub{color:#8b949e}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+    .card{background:#161b22;border:1px solid #30363d;border-radius:9px;padding:16px}.value{font-size:1.8rem;font-weight:700;color:#58a6ff}.bad{color:#f85149}.good{color:#3fb950}
+    table{border-collapse:collapse;width:100%;background:#161b22}td,th{padding:10px;border-bottom:1px solid #30363d;text-align:left}th{color:#8b949e}img{max-width:100%;border-radius:8px;border:1px solid #30363d}code{color:#79c0ff}.callout{background:#0c2d6b33;border-left:4px solid #58a6ff;padding:14px}
+  </style>
+</head>
+<body>
+  <h1>Scattering-Aided Stereo-IMU Navigation</h1>
+  <p class="sub">Progress 001 · 2026-08-28 · 4 research runs</p>
+
+  <h2>Question</h2>
+  <div class="card">연무가 가시화한 능동 광축을 covariance-aware line constraint로 사용해, 표면 texture가 무너지는 환경에서도 stereo-IMU의 자세·위치 추정을 보조할 수 있는가?</div>
+
+  <h2>What the first loop established</h2>
+  <div class="grid">
+    <div class="card"><div class="value bad">0</div><div>현재 rosbag에서 유효한 collimated beam 후보</div></div>
+    <div class="card"><div class="value good">0.0119°</div><div>H2.1 synthetic, 16 DN 중심선 median angle error</div></div>
+    <div class="card"><div class="value good">38%</div><div>H3 synthetic, 2-beam position median error 감소</div></div>
+    <div class="card"><div class="value good">69%</div><div>H3 synthetic, 2-beam attitude median error 감소</div></div>
+  </div>
+
+  <h2>Critical negative result: current bag is not the positive test set</h2>
+  <div class="card">
+    <p>24개의 1280×800 stereo pair를 audit했다. 강한 floor-level source와 diffuse fog plume은 존재하지만, 좌·우에 공통으로 남는 좁고 방향성 있는 광축 중심선은 없다. 따라서 이 bag에서 scene edge나 plume boundary를 beam constraint로 맞추지 않았다.</p>
+    <img src="../experiments/h1_beam_line_feasibility/results/samples/contact_sheet_left.png" alt="Uniform left stereo sample contact sheet">
+  </div>
+
+  <h2>Front-end loop: why multi-centroid needs scale matching</h2>
+  <div class="card">
+    <p>Raw high-pass percentile initialization은 noise extrema를 ridge로 오인해 실패했다. 빔 폭에 맞춘 σ=2 px smoothing을 사전 고정한 follow-up에서는 transverse projection → multi-centroid → weighted TLS가 Hough baseline보다 안정적이었다. 이는 실제 plume/clutter에 대한 검증은 아니며, 다음 제어 촬영에서 확인해야 한다.</p>
+    <img src="../experiments/h2_1_scale_matched_synthetic/results/angle_error_vs_noise.png" alt="Synthetic front-end error plot">
+  </div>
+
+  <h2>Back-end loop: line factors can correct pose when geometry is observable</h2>
+  <div class="card">
+    <p>조사된 비평행 광축 두 개와 stereo 관측을 가정한 MAP update에서 position은 0.674→0.415 m, attitude는 9.990→3.058°로 줄었다. 빔 하나는 자세를 돕지만 position weak mode가 남았다. 이는 다중 비평행 빔 배치가 필수라는 설계 결론을 뒷받침한다.</p>
+    <img src="../experiments/h3_pose_update_synthetic/results/pose_error_summary.png" alt="Synthetic pose update error plot">
+  </div>
+
+  <h2>Decision map</h2>
+  <table><thead><tr><th>Run</th><th>Decision</th><th>Evidence</th></tr></thead><tbody>
+    <tr><td>H1 / run_001</td><td>Pivot</td><td>Current rosbag has no separable beam line; retain as haze negative/control.</td></tr>
+    <tr><td>H2 / run_002</td><td>Refine</td><td>Raw high-pass initialization fails when noise dominates the percentile tail.</td></tr>
+    <tr><td>H2.1 / run_003</td><td>Keep for real test</td><td>Scale-matched multi-centroid fitting is accurate and its reported uncertainty rises with synthetic noise.</td></tr>
+    <tr><td>H3 / run_004</td><td>Deepen</td><td>Two non-parallel surveyed beams provide meaningful synthetic position and attitude correction.</td></tr>
+  </tbody></table>
+
+  <h2>Next required real-data loop</h2>
+  <div class="callout"><ol>
+    <li>Colimated beams 2–3개를 비평행으로 배치하고 source 위치·방향을 측량한다.</li>
+    <li>고정 exposure/gain, stereo camera calibration, clear/haze 반복, trajectory reference를 함께 기록한다.</li>
+    <li><code>src/beam_line.py</code>의 centerline/covariance를 실제 영상으로 검증한 뒤, 기존 VIO update에 <code>beam_line_constraint_model.md</code>의 factor를 결합한다.</li>
+  </ol></div>
+</body>
+</html>

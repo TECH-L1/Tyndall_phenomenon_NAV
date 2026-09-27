@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.claude/
+data/
+experiments/*/results/
+remotesensing-17-00266-ag.png
+thermal-imaging-opportunities.jpg

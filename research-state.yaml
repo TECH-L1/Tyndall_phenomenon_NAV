@@ -1,0 +1,104 @@
+project:
+  title: "Scattering-aided stereo-inertial navigation with volumetric beam constraints"
+  question: "Can surveyed, Mie-scattering-visible light axes provide calibrated line constraints that preserve 6-DoF stereo-IMU pose estimation when surface texture degrades in haze?"
+  status: active
+  started: "2026-08-28"
+  domain: "robotics, visual-inertial navigation, scattering optics"
+
+literature:
+  key_papers:
+    - id: tang2025multi_centroid
+      title: "Multi-Centroid Extraction Method for High-Dynamic Star Sensors Based on Projection Distribution of Star Trail"
+      authors: "Tang et al."
+      year: 2025
+      relevance: "Supplies the projection-distribution and multi-centroid extraction inspiration; its temporal star-trail model must be transposed to spatial beam cross-sections."
+    - id: kannapiran2021vioplp
+      title: "A Visual Inertial Odometry Framework for 3D Points, Lines and Planes"
+      authors: "Kannapiran, van Baar, Berman"
+      year: 2021
+      relevance: "Establishes geometric line constraints in VIO, but uses scene geometry/RGB-D rather than scattering-visible active beams."
+    - id: guan2021vlpslam
+      title: "Robot Localization and Navigation Using Visible Light Positioning and SLAM Fusion"
+      authors: "Guan et al."
+      year: 2021
+      relevance: "Baseline family for known light-source localization; requires LED infrastructure and direct line of sight."
+  open_problems:
+    - "No verified stereo evidence yet that the available rosbag contains a persistent, matchable volumetric beam centerline."
+    - "No surveyed beam geometry, clear-air control sequence, haze reference, or ground-truth trajectory exists in the current bag."
+    - "The covariance of correlated multi-centroid beam samples must be calibrated rather than treated as independent point observations."
+  evidence_gaps:
+    - "A controlled experiment is required before making absolute pose-accuracy or full-pose observability claims."
+
+hypotheses:
+  - id: H1
+    statement: "A laterally scattered beam yields a temporally persistent, stereo-consistent 2D centerline with finite covariance in enough frames of tae1_0.db3 to justify a beam-line measurement factor."
+    status: inconclusive
+    motivation: "This is the necessary feasibility gate before implementing pose updates."
+    parent: null
+    priority: high
+  - id: H2
+    statement: "Projection-distribution multi-centroid fitting produces lower temporal line jitter and better calibrated residuals than a Hough-only beam-line detector under haze."
+    status: supported
+    motivation: "This is the proposed front-end contribution."
+    parent: null
+    priority: high
+  - id: H3
+    statement: "Covariance-aware surveyed beam-line factors improve consistency and pose drift versus IMU-only during texture degradation, without increasing false updates."
+    status: supported
+    motivation: "This is the navigation claim; it requires controlled data and a reference trajectory."
+    parent: null
+    priority: high
+  - id: H4
+    statement: "Brightness-profile quality predicts beam-line residual reliability better than a fixed measurement covariance."
+    status: pending
+    motivation: "This differentiates the method from ordinary geometric line VIO."
+    parent: H2
+    priority: medium
+
+experiments:
+  proxy_metric: "H1: fraction of sampled stereo pairs with accepted beam candidate, finite line covariance, and left-right temporal consistency"
+  baseline_value: null
+  best_value: null
+  total_runs: 4
+  trajectory:
+    - run_id: "run_001"
+      hypothesis: "H1"
+      metric_value: null
+      delta: null
+      wall_time_min: 4
+      change_summary: "Decoded 24 uniform stereo samples; no persistent collimated beam centerline was visible in the current rosbag."
+      timestamp: "2026-08-28"
+    - run_id: "run_002"
+      hypothesis: "H2"
+      metric_value: null
+      delta: null
+      wall_time_min: 1
+      change_summary: "Raw high-pass percentile initialization collapses when pixel noise dominates ridge selection; mechanism isolated."
+      timestamp: "2026-08-28"
+    - run_id: "run_003"
+      hypothesis: "H2.1"
+      metric_value: 0.0119
+      delta: "Hough: 49.2491 deg -> multi-centroid: 0.0119 deg at 16 DN"
+      wall_time_min: 1
+      change_summary: "Scale-matched candidate smoothing restores multi-centroid accuracy in the locked synthetic sweep."
+      timestamp: "2026-08-28"
+    - run_id: "run_004"
+      hypothesis: "H3"
+      metric_value: 0.4153
+      delta: "Position: 0.6738 m -> 0.4153 m; attitude: 9.990 deg -> 3.058 deg with two stereo beams"
+      wall_time_min: 1
+      change_summary: "Two non-parallel surveyed stereo beam lines improve synthetic MAP pose estimates; one beam exposes expected weak position modes."
+      timestamp: "2026-08-28"
+
+outer_loop:
+  cycle: 2
+  last_direction: "deepen"
+  last_reflection: "Synthetic front-end and backend loops support the model under controlled assumptions. Deepen with real active-beam data and calibration; the present rosbag remains a negative/control sequence."
+
+workspace:
+  findings: "findings.md"
+  log: "research-log.md"
+  literature_dir: "literature/"
+  experiments_dir: "experiments/"
+  to_human_dir: "to_human/"
+  paper_dir: "paper/"

@@ -1,0 +1,44 @@
+# Copy to point_source_map.yaml after surveying the controlled point-source setup.
+# Coordinates use meters in the same world frame W as beam_map.yaml.
+version: 1
+world_frame: map
+camera_model:
+  left_camera_frame: left_camera_optical_frame
+  right_camera_frame: right_camera_optical_frame
+  # Use calibration values verified by the h4 Gate 0 static-feature residual
+  # check (experiments/h4_point_source_pnp_feasibility/protocol.md Part A.3).
+  # Do not point this at an unverified factory or bag-embedded calibration.
+  calibration_source: path/to/verified_stereo_calibration.yaml
+
+point_sources:
+  - id: src_01
+    position_w_m: [0.0, 0.0, 0.0]
+    color: red
+    modulation_hz: null
+    survey_std_m: 0.005
+  - id: src_02
+    position_w_m: [1.0, 0.0, 0.0]
+    color: green
+    modulation_hz: null
+    survey_std_m: 0.005
+  - id: src_03
+    position_w_m: [0.0, 1.0, 0.5]
+    color: blue
+    modulation_hz: null
+    survey_std_m: 0.005
+  - id: src_04
+    position_w_m: [1.0, 1.0, 0.5]
+    color: white
+    modulation_hz: null
+    survey_std_m: 0.005
+
+correspondence:
+  primary_method: color_id
+  fallback_method: permutation_pnp_min_reprojection
+  color_reliability_check_required_in_haze: true
+
+measurement_gates:
+  min_simultaneous_sources: 3
+  max_saturation_fraction: 0.05
+  min_consecutive_pairs: 60
+  max_left_right_offset_ms: 1.0
