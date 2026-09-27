@@ -1,0 +1,36 @@
+# Copy to beam_map.yaml after surveying the controlled active-beam setup.
+# Coordinates use meters in the experiment world frame W.
+version: 1
+world_frame: map
+camera_model:
+  left_camera_frame: left_camera_optical_frame
+  right_camera_frame: right_camera_optical_frame
+  # Use calibration values emitted by camera_info; do not hand-edit from image dimensions.
+  calibration_source: path/to/stereo_calibration.yaml
+
+beam_landmarks:
+  - id: beam_01
+    source_position_w_m: [0.0, 0.0, 0.0]
+    target_position_w_m: [1.0, 0.0, 0.0]
+    direction_w_unit: [1.0, 0.0, 0.0] # derived and checked against source->target
+    source_id: led_red_01
+    modulation_hz: null
+    color: red
+    source_endpoint_expected_visible: true
+    survey_std_m: 0.005
+  - id: beam_02
+    source_position_w_m: [0.0, 1.0, 0.0]
+    target_position_w_m: [0.0, 1.0, 1.0]
+    direction_w_unit: [0.0, 0.0, 1.0]
+    source_id: led_green_02
+    modulation_hz: null
+    color: green
+    source_endpoint_expected_visible: true
+    survey_std_m: 0.005
+
+measurement_gates:
+  min_line_length_px: 80
+  max_saturation_fraction: 0.05
+  max_left_right_offset_ms: 1.0
+  min_consecutive_pairs: 60
+  initial_covariance_inflation: 2.0
