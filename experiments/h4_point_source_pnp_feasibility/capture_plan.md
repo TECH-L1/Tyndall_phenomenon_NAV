@@ -1,11 +1,12 @@
 # H4 Concrete Capture Plan — Room Layout, Sources, Run Sequence
 
-Companion to `protocol.md` (methodology and gates). This file is the physical
-instantiation: where things sit, what order runs happen in, and how the world
-frame is fixed. Distances below are parametrized around the existing scene's
-1-4 m working volume; adjust to the actual room but keep the *relative*
-spread and non-planarity rules — those are what make PnP well-conditioned,
-not the absolute numbers.
+Companion to `protocol.md` (methodology and gates) and `data_logging.md`
+(how each run below actually gets recorded and named on disk). This file is
+the physical instantiation: where things sit, what order runs happen in, and
+how the world frame is fixed. Distances below are parametrized around the
+existing scene's 1-4 m working volume; adjust to the actual room but keep the
+*relative* spread and non-planarity rules — those are what make PnP
+well-conditioned, not the absolute numbers.
 
 ## World frame
 
