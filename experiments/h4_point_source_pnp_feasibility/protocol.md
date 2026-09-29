@@ -27,7 +27,22 @@ Gate 0, before any light-source capture.
    calibration matches what produced `tae1_0.db3` — the bag may have been
    recorded through a different pipeline or after mechanical disturbance.
 
-### A.2 Fresh stereo recalibration (do this regardless of A.1's result)
+### A.1b Path A — Luxonis official tool, flash to EEPROM (try first, 2026-10-01)
+
+Install the DepthAI SDK (`pip install depthai`) and use `luxonis/depthai`'s
+`calibrate.py` with a ChArUco board (checkerboard + ArUco markers, square/marker
+size passed as CLI args). Capture 13-20 shots at 30cm-2m across varied angles
+and positions. The tool auto-detects corners, computes the stereo calibration,
+reports reprojection error, and (after review) flashes it to the OAK-D's
+EEPROM. Advantage: this calibration is 100% consistent with the OAK-D's
+on-board SGBM stereo pipeline, unlike a calibration computed externally and
+applied only in post.
+
+### A.2 Path B — OpenCV manual stereo calibration (cross-check, do regardless of Path A's result)
+
+Cross-check against Path A: compare Path B's recovered baseline/focal length
+to Path A's (75 mm baseline from `/tf_static`). A large mismatch suggests a
+physical problem (loose mount, etc.), not just calibration noise.
 
 **Board.** 9x6 internal-corner checkerboard (10x7 squares), 40 mm squares,
 printed on A3 and mounted on a rigid flat backing (foam-core or acrylic).

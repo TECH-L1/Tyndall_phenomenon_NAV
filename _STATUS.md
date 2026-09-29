@@ -5,7 +5,7 @@ priority: P2
 next_action: "OAK-D 실물로 h4 프로토콜 Part A(캘리브레이션 + 정적 특징점 rectification 검증 게이트) 수행 후, 광원 3~4개 배치해 Part B~C 촬영 (상세: experiments/h4_point_source_pnp_feasibility/protocol.md, research-log.md #6~#8)"
 blocker: "tae1_0.db3의 stereo rectification이 검증 실패 상태(수직 ~25px, 수평 스케일 ~2.7% 오차, research-log.md #7) — 새 캘리브레이션 없이는 disparity 기반 주장 불가"
 deliverable: 실험
-notion_page_id: "3c142e9f-7cb2-8162-8673-cb8d92e4baf3"
+notion_page_id: "3e842e9f-7cb2-8068-b933-cea7b9b2f025"
 confidential: true
 public_note: "로컬 데이터에서 후보 관측치의 실현가능성을 확인한다 (세부는 논문화 전까지 비공개)"
 ---
