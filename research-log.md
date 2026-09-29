@@ -106,6 +106,76 @@
 - `_STATUS.md`의 `next_action`/`blocker`를 이 결정에 맞춰 갱신했다 — 다음 실제 행동은 h4
   프로토콜 Part A(캘리브레이션)이며, 그 전에는 어떤 disparity 기반 실험도 진행하지 않는다.
 
+## #9 · 2026-09-30 — MAP 추정 정식화 통합 (point-source pose factor + beam-line factor + IMU preintegration)
+
+- 목적: 지금까지 따로 다룬 요소(P3P/PnP, beam-line factor, 광학 모델)를 하나의 MAP 추정 문제로
+  통합 정식화한다.
+- 상태벡터는 변함없이 `x_k=[p,v,q,b_g,b_a]` (`beam_line_constraint_model.md` 6.1절과 동일). 전체
+  궤적에 대한 비선형 최소자승 목적함수에 IMU preintegration factor(Forster et al. 2015), point-source
+  pose factor(광원 ≥3개일 때 PnP를 필터 밖에서 먼저 풀어 얻은 `(R̂,t̂,Σ_pose)`를 그래프에 넣는
+  loosely-coupled 방식), beam-line factor(광원 <3개일 때 fallback, `beam_line_constraint_model.md`
+  7절 재사용) 세 항을 병렬로 얹는다.
+- loosely-coupled를 우선하는 이유: raw pixel 단위로 풀면(tightly-coupled) 같은 blob에서 파생된 여러
+  centroid 간 상관구조를 정직히 다루기 어렵고, beam-line 설계(7절)가 이미 같은 선택을 했다 — 두
+  경로를 LC로 통일해 설계 철학의 일관성을 맞춘다. TC는 후속 확장으로 남긴다.
+
+## #10 · 2026-10-01 — 필터 선택 정정(LC-EKF로 변경) + OAK-D 캘리브레이션 두 경로 병행 + 실험 시나리오 Phase 0-4 확정
+
+- **필터 선택 정정**: `#9`에서 factor graph(iSAM2/GTSAM, MAP)를 추천했던 근거("가변적 관측치 조합을
+  자연스럽게 처리")를 재검토하니 EKF도 동일하게 처리 가능하다는 것을 확인했다 — 관측 없는 프레임은
+  update를 생략하고 propagation만 하면 되며, 이는 일반적인 GPS 음영구간 INS 결합과 같은 구조다.
+  `beam_line_constraint_model.md` 6.1절도 원래 "MSCKF/EKF 또는 factor graph 모두 가능"으로 열어뒀다.
+  구현 친숙도(표준 Kalman filter vs factor graph 라이브러리 학습곡선)를 이유로 **LC-EKF(error-state
+  Kalman filter)를 1차 구현 타겟으로 확정**한다. factor graph는 스무딩·재선형화가 필요해지는 후속
+  단계의 대안으로 남긴다. `beam_line_constraint_model.md` 6.1절에 반영했다.
+- **OAK-D 캘리브레이션 — 두 경로 병행, Gate 0로 최종 판정**: 경로 A(우선 시도)는 Luxonis 공식
+  `depthai` SDK의 `calibrate.py`로 ChArUco 보드 13~20장을 캡처해 EEPROM에 직접 flash — OAK-D 내장
+  SGBM 스테레오 파이프라인과 100% 정합되는 장점이 있다. 경로 B(교차검증용)는 기존
+  `h4/protocol.md` Part A.2의 OpenCV 수동 스테레오 캘리브레이션이며, 경로 A의 baseline(75mm)·초점거리와
+  비교해 합리적으로 일치하는지 확인한다. 최종 판정은 기존과 동일하게 Gate 0(`check_rectification.py`,
+  수직 잔차 중앙값 <1px, 수평 스케일 오차 <0.5%)로 한다 — 어느 경로를 쓰든 이 게이트를 통과하기
+  전에는 다음 단계로 가지 않는다. `h4/protocol.md` Part A에 경로 A(A.1b)를 추가했다.
+- **실험 시나리오 — 전체 실행 순서 확정**: Phase 0(캘리브레이션/Gate 0) → Phase 1(서베이: 원점 고정,
+  광원 4개 위치 측정, haze reference target 배치) → Phase 2(Stage 0, 청명 조건 파이프라인 검증: 조도
+  선형성, correspondence 안정성, 실제 disparity 재확인 — 열린 질문 1 해결) → Phase 3(haze 단계별
+  촬영: clear/low/medium/high + medium에서 4→3→2 occlusion sweep + 광원 전부 off 대조군) → Phase
+  4(분석: Beer-Lambert 곡선 피팅으로 단일산란 유효 경계 확정 — 열린 질문 3, correspondence 실패율
+  측정 — 열린 질문 2, IMU-only 대비 LC-EKF 튜닝값 결정). GT는 clear 조건에서 바닥 체커보드 코너로
+  직접 PnP 교차검증하고, haze 조건은 반복 경로 종단점 오차로 간접 검증한다(정밀 GT는 외부 트래킹
+  확보 전까지 열린 문제로 남긴다).
+- 출처: 이 항목(및 `#9`)은 Notion 대시보드(`3e842e9f-7cb2-8068-b933-cea7b9b2f025`)에 먼저 적혔던
+  내용을 이 로그·`beam_line_constraint_model.md`·`h4/protocol.md`로 역반영한 것이다 — 다음부터는
+  로컬이 정본이고 Notion은 거울이라는 원래 규칙(`AGENTS.md`)으로 되돌아간다.
+
+## #11 · 2026-09-29 — run_007: H5 synthetic point-source P3P/PnP, IMU-only 대비 정량 검증
+
+- 목적: `_STATUS.md` blocker(OAK-D rectification 미검증)로 실물 진행이 막힌 동안, 이 트랙의
+  핵심 주장("텍스처가 완전히 소실된 조건에서도, 비공선 광원 ≥3개의 P3P/PnP + IMU 결합으로
+  유계 6-DOF 상태추정")을 synthetic으로 먼저 검증한다. `h2`/`h2.1`(beam-line 프런트엔드)·
+  `h3`(beam-line pose MAP)가 실물 데이터 없이 했던 것과 같은 역할이다. 사전등록은
+  `experiments/h5_point_source_pose_synthetic/protocol.md`.
+- 방법: `capture_plan.md`의 src_01~04 배치(near-left/near-right/far-center/mid-depth-다른높이)에서
+  착안한 비공선·비공면 4점을 카메라 좌표계에 직접 배치, 1px centroid 노이즈로 투영, IMU-only
+  prior(0.45m/7deg 드리프트, `h3`와 동일 스케일 — 텍스처 완전 소실 조건의 대리)와 비교했다.
+  200회 Monte-Carlo × 광원수 4/3/2.
+- 결과 (`experiments/h5_point_source_pose_synthetic/analysis.md`):
+  - **4개**: cv2 P3P(4점 자동 모호성 해소) → IMU-only prior 0.726m/10.80deg 대비 **0.011m/0.36deg**.
+    EPnP+RANSAC 교차검증도 동일값 — 두 solver 일치.
+  - **3개**: `cv2`의 P3P 플래그는 내부적으로 항상 4점을 요구해 그대로 못 쓴다 — 코사인법칙
+    3원 연립방정식(`beam_line_constraint_model.md`/Notion에 적은 그 수식)을 multi-start
+    least-squares로 직접 풀어(closed-form 4차식 유도는 시간압박에서 대수 실수 위험이 있어
+    피함) raw 후보를 얻었다. 중앙값 **후보 2개**가 나왔고, oracle(정답에 가까운 후보 선택)은
+    4개 경우와 동등(0.013m/0.37deg)이지만, **잘못된 후보를 고르면 3.04m/164.6deg**(거의
+    180도 뒤집힌 mirror pose)로 떨어진다 — "왜 4번째 광원이 필요한가"(`capture_plan.md`,
+    `h4/protocol.md` B.1)에 대한 이 트랙 최초의 수치 근거.
+  - **2개**: 200회 전부 PnP 해 없음(0% solved) — `h4/protocol.md` capture matrix가 말한
+    "PnP가 깔끔하게 실패하고 beam-line/IMU-only가 넘겨받아야 하는" 경계를 그대로 재현했다.
+- 한계: 산란·검출·rectification 오차를 전혀 모델링하지 않았고, `h5/protocol.md`의 "같은
+  광량" 가정 때문에 색상 correspondence 강건성(열린 질문 2)과 Beer-Lambert 교차검증은 이
+  결과로 답할 수 없다. 기하/모호성-해소 메커니즘의 구현 정확성 증거일 뿐, 실물 성능 주장이
+  아니다(`findings.md` 기존 원칙과 동일). `_STATUS.md`의 blocker가 풀리기 전까지는 이 결과를
+  "확인됨"으로 격상하지 않는다.
+
 ## #1 · 2026-08-26 — 연구 방향 결정: (B) 신호로 본다
 
 > ⚠️ 이 항목 전체는 논문화 전까지 비공개. Notion IMMERSION 등 공유 채널에는 일반화된 표현만 반영한다.

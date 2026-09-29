@@ -35,7 +35,7 @@ scale mismatch — invisible unless you specifically check for it, and enough
 to fake a false "light source disparity" signal. Everything below exists to
 catch that before it happens again.
 
-**A.1 — pull the OAK-D's current factory calibration:**
+**A.1 — pull the OAK-D's current factory calibration (reference only):**
 
 ```bash
 python3 -c "
@@ -47,13 +47,23 @@ print('saved oak_factory_calibration.json')
 "
 ```
 
-**A.2 — fresh checkerboard stereo recalibration.** Capture the pose grid in
-`protocol.md` Part A.2 (9x6 board, 40 mm squares, 32 shots across
-1.0/2.0/3.5 m and varied tilts), then run OpenCV mono + stereo calibration
-as described there (`cv2.calibrateCamera` per camera, then
+**A.1b — Path A, try first (2026-10-01 decision, `research-log.md` #10):**
+Luxonis's official `calibrate.py` (from `luxonis/depthai`) with a ChArUco
+board, 13-20 shots at 30cm-2m across varied angles, flashed straight to the
+OAK-D's EEPROM. This stays 100% consistent with the OAK-D's on-board SGBM
+stereo pipeline, unlike a calibration computed externally and only applied
+in post. See `experiments/h4_point_source_pnp_feasibility/protocol.md`
+A.1b for the full write-up.
+
+**A.2 — Path B, cross-check regardless of Path A's result.** Capture the
+pose grid in `protocol.md` Part A.2 (9x6 board, 40 mm squares, 32 shots
+across 1.0/2.0/3.5 m and varied tilts), then run OpenCV mono + stereo
+calibration as described there (`cv2.calibrateCamera` per camera, then
 `cv2.stereoCalibrate` with `CALIB_FIX_INTRINSIC`, then `cv2.stereoRectify`).
-There isn't a canned script for this step yet — ask for one if you want it
-before shooting.
+Compare the recovered baseline/focal length against Path A's — a large
+mismatch flags a physical problem (loose mount, etc.), not just calibration
+noise. There isn't a canned script for this step yet — ask for one if you
+want it before shooting.
 
 **A.3 — Gate 0 acceptance check**, using the new rectification: record a few
 seconds of a static scene (no light sources), extract one representative
@@ -100,4 +110,5 @@ update `_STATUS.md`'s `next_action`/`blocker`.
 | `experiments/h1_beam_line_feasibility/` | beam-line design + real/synthetic feasibility runs |
 | `experiments/h2*/`, `h3*/` | synthetic centerline extraction and pose-fusion validation |
 | `experiments/h4_point_source_pnp_feasibility/` | primary claim: point-source PnP, protocol + capture plan |
+| `experiments/h5_point_source_pose_synthetic/` | synthetic P3P/PnP pose validation (4/3/2-source occlusion sweep) run before `h4`'s real capture |
 | `src/` | shared processing/diagnostic scripts |

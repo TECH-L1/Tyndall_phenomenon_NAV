@@ -152,6 +152,15 @@ x_k=\left[
 - camera-IMU extrinsic과 stereo calibration은 검증 완료된 상수로 둔다.
 - 구현은 MSCKF/EKF 또는 factor graph 모두 가능하다. 첫 구현은 기존 VIO의 update 단계에 line factor를
   추가하는 것이 가장 짧다.
+- **필터 선택 확정 (2026-10-01, `research-log.md` #10):** factor graph(iSAM2/GTSAM)가 "가변적 관측치
+  조합(point-source pose factor → beam-line factor → IMU-only)을 자연스럽게 처리한다"는 근거로 한때
+  우선 검토됐으나, 이는 EKF에서도 관측 없는 프레임에 update를 생략하고 propagation만 하는 방식(표준
+  GPS 음영구간 INS 결합과 동일 구조)으로 동일하게 처리된다. 구현 친숙도를 이유로 **LC-EKF
+  (error-state Kalman filter, loosely-coupled)를 1차 구현 타겟으로 확정**한다. 광원 ≥3개 프레임은
+  point-source pose factor(PnP를 필터 밖에서 먼저 풀어 얻은 (R̂,t̂,Σ_pose)를 EKF 측정치로 사용)를,
+  1~2개는 본 절의 beam-line factor를, 0개는 propagation만 적용한다. NIS(=innovation의 정규화 제곱)로
+  일관성을 검증한다 — 아래 `chi^2` 게이트와 수학적으로 동일한 도구다. factor graph/tightly-coupled는
+  스무딩·재선형화가 필요해지는 후속 확장으로 남긴다.
 
 ### 6.2 선택 확장 상태
 
