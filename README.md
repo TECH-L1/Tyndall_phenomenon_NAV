@@ -109,6 +109,6 @@ update `_STATUS.md`'s `next_action`/`blocker`.
 | `config/*.template.yaml` | copy to the non-`.template` name after surveying |
 | `experiments/h1_beam_line_feasibility/` | beam-line design + real/synthetic feasibility runs |
 | `experiments/h2*/`, `h3*/` | synthetic centerline extraction and pose-fusion validation |
-| `experiments/h4_point_source_pnp_feasibility/` | primary claim: point-source PnP, protocol + capture plan |
+| `experiments/h4_point_source_pnp_feasibility/` | primary claim: point-source PnP, protocol + capture plan + data logging convention |
 | `experiments/h5_point_source_pose_synthetic/` | synthetic P3P/PnP pose validation (4/3/2-source occlusion sweep) run before `h4`'s real capture |
 | `src/` | shared processing/diagnostic scripts |
