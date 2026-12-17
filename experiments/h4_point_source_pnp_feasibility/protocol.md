@@ -125,17 +125,22 @@ before touching light-source data, mirroring how `#7` logged them for
 
 ### B.2 Identity / correspondence
 
-- Primary: distinct always-on colors (e.g., red / green / blue / white),
-  no modulation or coding. This preserves the novelty differentiation already
-  established against VLP (`research-log.md` #7 context, prior literature
-  pass): the mechanism is scattering-revealed geometry, not a communicated ID.
-- Known risk: Mie/Rayleigh scattering is wavelength-dependent, so color
-  balance may shift with haze thickness and could confuse color-based ID in
-  thick haze. Test this explicitly in Stage 0 below before relying on color.
-- Fallback correspondence (use if color ID proves unreliable in haze): with
-  only 3–4 candidates, brute-force all assignment permutations through
-  `solvePnP` and keep the assignment with lowest reprojection error — standard
-  and does not require any hardware ID scheme.
+- **Updated 2026-09-30 (`research-log.md` #12): color ID is not used.** The
+  stereo pair (OAK-D CAM_B/C, OV9282) is monochrome, so LED color cannot be
+  distinguished. Source colors are only human-facing labels.
+- Primary: brute-force all assignment permutations of the 3–4 candidates
+  through `solvePnP` and keep the assignment with lowest reprojection error —
+  standard and does not require any hardware ID scheme or modulation. This
+  preserves the novelty differentiation already established against VLP
+  (`research-log.md` #7 context, prior literature pass): the mechanism is
+  scattering-revealed geometry, not a communicated ID. Permutation ambiguity
+  is reduced by an asymmetric, non-coplanar layout (`capture_plan.md`).
+- Known risk: in thick haze a wrong assignment may still give a low
+  reprojection error (silent failure). Measure the per-haze-level
+  correspondence failure rate, including silent failures, in Stage 0 / Phase 4
+  (open question 2).
+- Superseded (original plan, before 2026-09-30): distinct always-on colors as
+  primary ID with permutation-PnP as fallback.
 
 ### B.3 Survey
 
@@ -154,7 +159,7 @@ reused here rather than re-derived:
 
 | Condition | Sources | Purpose |
 |---|---|---|
-| clear | all 4 on | baseline correspondence check, confirms color ID is reliable without haze |
+| clear | all 4 on | baseline correspondence check, confirms permutation-PnP assignment is stable without haze |
 | low haze | all 4 on | first scattering-visibility check |
 | medium haze | all 4 on | primary operating point |
 | high haze | all 4 on | stress test — correspondence and PnP conditioning under heavy scattering |
