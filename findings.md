@@ -1,32 +1,56 @@
 # Research Findings
 
+> Scope: this summary covers H1–H5 (2026-08-26 to 2026-10-02, `research-log.md` #1–#13).
+> Later work is not included in this repository. Every pose number below is synthetic; no
+> real-data pose result exists yet.
+
 ## Research Question
 
-Can known active-light axes, made visible by lateral Mie scattering in haze, provide uncertainty-aware line constraints for stereo-IMU navigation when surface texture is unreliable?
+Can surveyed active light sources, made visible by scattering in haze, give stereo-IMU navigation usable geometric observations when surface texture is unreliable? Two observation types are studied:
+
+1. **Point sources** (primary claim since 2026-09-27, `research-log.md` #8): three or more non-collinear surveyed sources give a per-frame P3P/PnP pose that is fused with the IMU.
+2. **Beam axes** (degraded-mode fallback): the image of a surveyed 3D beam axis, made visible by lateral Mie scattering, is used as an uncertainty-aware line constraint when fewer than three sources are visible.
 
 ## Current Understanding
 
-The proposed observation is not a conventional structural image line: it is the projection of a surveyed 3D active-light axis through a scattering volume. The front end should therefore estimate a continuous beam centerline and its uncertainty from multiple correlated transverse intensity profiles. The back end should use one line-level measurement per beam/camera/frame, rather than treating all centroids as independent landmarks.
+**Point-source path.** With three or more non-collinear sources in view, a single frame resolves the full 6-DoF pose. Unlike stars, which are at optical infinity and give attitude only, near-field sources keep their range, so position is observable as well. A fourth source resolves the discrete three-point ambiguity and adds an internal consistency check that needs no ground truth. Sources are identified by geometry (permutation-PnP), not by color or modulation (`research-log.md` #12).
 
-The current rosbag has synchronized rectified stereo images (1,658 pairs at about 20 Hz) and IMU (8,290 messages at about 100 Hz), but no `/tf` trajectory. It can establish H1 front-end feasibility and filter self-consistency, not absolute trajectory accuracy. A controlled acquisition is mandatory for H3.
+**Beam-line path.** The beam observation is not a conventional structural image line: it is the projection of a surveyed 3D active-light axis through a scattering volume. The front end should therefore estimate a continuous beam centerline and its uncertainty from multiple correlated transverse intensity profiles. The back end should use one line-level measurement per beam/camera/frame, rather than treating all centroids as independent landmarks.
+
+**Estimator.** A loosely coupled error-state EKF is the first implementation target: point-source poses (from PnP) and beam-line residuals update the filter when available, and frames without observations only propagate the IMU (`research-log.md` #10). A factor graph remains an option for later smoothing.
+
+**Data.** The existing rosbag (not in this repository) has synchronized rectified stereo images (1,658 pairs at about 20 Hz) and IMU (8,290 messages at about 100 Hz), but no `/tf` trajectory, and its stored rectification failed a static-feature check. It is kept as a haze negative/control sequence. Real-data claims wait for a new calibrated capture (`experiments/h4_point_source_pnp_feasibility/`), which first has to pass Gate 0.
 
 ## Key Results
 
 - **Design result:** `beam_line_constraint_model.md` fixes the v0.1 measurement model: Pluecker world beam line -> predicted image line -> covariance-aware line residual.
-- **Data readiness:** `tae1_0.db3` is present and readable; Python 3.11, OpenCV 4.13.0, and `rosbags` are installed. H1 can proceed without further dependency installation.
 - **run_001 (H1 data audit):** 24 uniform 1280 x 800 stereo pairs were decoded. The bag shows a saturated floor-level source and diffuse evolving plume, but no narrow persistent collimated beam centerline in either camera. H1 is therefore inconclusive for this bag; no line constraint may be fabricated from scene edges.
-- **run_003 (H2.1 synthetic):** scale-matched candidate smoothing reduced median line-angle error to 0.0119 deg at 16 DN, versus 49.2491 deg for Hough. The raw initializer's failure mechanism was identified and corrected in a separately locked follow-up.
+- **run_002 (H2 synthetic):** the raw high-pass percentile initializer failed once pixel noise dominated ridge selection (1.406 deg at 8 DN, 31.812 deg at 16 DN). The failure mechanism was isolated.
+- **run_003 (H2.1 synthetic):** scale-matched candidate smoothing reduced median line-angle error to 0.0119 deg at 16 DN, versus 49.2491 deg for Hough. This was a separately locked follow-up to run_002.
 - **run_004 (H3 synthetic):** two non-parallel surveyed stereo beams reduced median pose-prior error from 0.674 m / 9.990 deg to 0.415 m / 3.058 deg in 200 trials. One beam mainly aided attitude, validating the predicted weak position modes.
+- **run_005 → run_006 (source disparity, retracted):** run_005 reported a consistent -7 to -8 px source disparity in the old bag. run_006 then fitted a static-background affine and found a ~25 px constant vertical offset and a ~2.7 % horizontal scale mismatch between the stored rectified streams; the source's raw left/right offset followed the same global affine (residual 0.1–0.9 px). No source-specific disparity has been confirmed, and the run_005 conclusion was withdrawn.
+- **run_007 (H5 synthetic point-source pose):** 200 Monte-Carlo trials per source count, 1 px centroid noise, compared with an IMU-only prior (`experiments/h5_point_source_pose_synthetic/analysis.md`):
+
+  | Sources | Result (median) | IMU-only prior (median) |
+  |---|---|---|
+  | 4 | **0.011 m / 0.36 deg** (P3P and EPnP+RANSAC agree) | 0.726 m / 10.80 deg |
+  | 3 | 2 raw candidates; correct one 0.013 m / 0.37 deg, wrong one 3.04 m / 164.6 deg | 0.736 m / 10.57 deg |
+  | 2 | no PnP solution (0/200) | 0.679 m / 10.85 deg |
+
+  Scattering, detection, and rectification errors are not modeled, so this checks the geometry and disambiguation logic, not real-world accuracy.
 
 ## Patterns and Insights
 
 - Generic point/line VIO is established, so novelty cannot be “we add lines to VIO.” The distinctive claim must be active volumetric scattering, projection-distribution centerline extraction, and physically informed uncertainty adaptation.
+- Known-light-source localization (visible light positioning) is also established (`literature/survey.md`). The point-source path differs in that the sources are revealed by scattering and identified by geometry, not by a communicated ID.
+- Source count sets the failure boundary: four sources give a unique pose, three give a discrete ambiguity whose wrong branch is a near-mirror pose, and two give no PnP solution, so the beam-line path or IMU-only propagation must take over.
 - A single beam does not alone establish 6-DoF pose. Its correct initial role is an inertial aiding constraint; non-parallel beams and/or a source endpoint are needed for strong instantaneous observability.
 - Scale matching is not an implementation detail: it is the mechanism that separates a several-pixel beam ridge from pixel-scale sensor noise before projection-distribution centroiding.
 
 ## Lessons and Constraints
 
 - **Do not trust `/left,right/image_rect` as properly rectified without independently verifying it.** A static-background ORB-match affine check (right→left) on three sample frames found a ~25 px constant vertical offset and a ~2.7% horizontal scale mismatch between the two streams, and the light source's raw disparity was fully explained by that same affine (residual <1 px) — meaning no source-specific disparity has actually been confirmed yet. Any disparity-based range or PnP work must first pass a rectification-quality gate (static features, not the source, should show near-zero vertical parallax) before being trusted.
+- Do not use LED color to identify sources with this rig: the OAK-D stereo pair (CAM_B/C, OV9282) is monochrome. Colors are labels for people only.
 - Do not interpret source brightness as an uncalibrated absolute range measurement.
 - Do not multiply confidence by inserting many same-beam centroids as independent residuals.
 - Do not make an ATE/RPE claim from the present bag, because it has no ground-truth trajectory.
@@ -35,13 +59,14 @@ The current rosbag has synchronized rectified stereo images (1,658 pairs at abou
 
 ## Open Questions
 
-0. Is a valid stereo rectification/calibration available for this rig at all, or must one be established (OAK-D factory calibration or a fresh stereo calibration) before any disparity-based claim can be trusted?
-1. Is a detectable beam present in both stereo images, rather than only a source blob or lens flare?
-2. Does the candidate persist across time with a sufficiently stable line covariance?
-3. Is a surveyed world beam axis recoverable from the physical setup, or must the next data collection include explicit beam calibration targets?
-4. How should `Sigma_medium` be calibrated against haze density and multi-scattering?
-5. Can the synthetic covariance be calibrated on real beam imagery so its NIS is close to one?
+0. Does the OAK-D pass Gate 0 (median vertical residual < 1 px, horizontal scale error < 0.5 %) after re-calibration (Path A: Luxonis `calibrate.py` flashed to EEPROM; Path B: OpenCV stereo calibration as a cross-check)?
+1. Once rectification is verified, do the light sources show a real, source-specific stereo disparity?
+2. How often does permutation-PnP choose a wrong assignment at each haze level, including silent failures that still have a low reprojection error?
+3. Up to what haze density does the single-scattering (Beer–Lambert) approximation hold for the source images?
+4. Is a detectable beam present in both stereo images, rather than only a source blob or lens flare, and does it persist with a stable line covariance?
+5. Is a surveyed world beam axis recoverable from the physical setup, or must the next data collection include explicit beam calibration targets?
+6. How should `Sigma_medium` be calibrated against haze density and multiple scattering, and can the synthetic covariance be calibrated on real imagery so its NIS is close to one?
 
 ## Optimization Trajectory
 
-`run_001`: H1 bag audit; no valid beam candidate. `run_002`: raw H2 front end exposed a noise-selection failure. `run_003`: scale-matched H2.1 restored accurate synthetic centerlines. `run_004`: two-beam MAP fusion reduced synthetic position/attitude error. The trajectory is a feasibility progression, not a real-trajectory benchmark.
+`run_001`: H1 bag audit; no valid beam candidate. `run_002`: raw H2 front end exposed a noise-selection failure. `run_003`: scale-matched H2.1 restored accurate synthetic centerlines. `run_004`: two-beam MAP fusion reduced synthetic position/attitude error. `run_005`: post-hoc source disparity check, later withdrawn. `run_006`: static-feature affine check found the rectification defect and introduced Gate 0. `run_007`: H5 synthetic point-source P3P/PnP against an IMU-only prior. The trajectory is a feasibility progression, not a real-trajectory benchmark.

@@ -1,114 +1,158 @@
 # Tyndall_phenomenon_NAV
 
-Private research repo. Scattering-revealed light sources as navigation
-landmarks in fog/haze. Current state and next action: `_STATUS.md`. Running
-decision log: `research-log.md`. Design math: `beam_line_constraint_model.md`.
+Fog and haze wash out the surface texture that visual-inertial navigation relies on, but they also
+scatter light from active sources toward the camera, which makes the sources and their beams visible.
+This repository studies whether surveyed light sources revealed by scattering can serve as navigation
+landmarks for a stereo camera with an IMU. Two observation types are considered: point sources, which
+give a per-frame pose by P3P/PnP when three or more are visible (the primary claim), and beam axes,
+which give line constraints when fewer sources are visible (the fallback). The repository holds the
+design notes, protocols fixed before each run, and synthetic validation code for hypotheses H1–H5.
+No real-data pose result exists yet.
 
-## Setup (Ubuntu, OAK-D host)
+## Purpose
+
+- Define measurement models for scattering-revealed point sources and beam axes in a stereo-IMU estimator
+  (`beam_line_constraint_model.md`, `experiments/h4_point_source_pnp_feasibility/protocol.md`).
+- Check the geometry and estimators on synthetic data before spending effort on real captures (H2, H2.1, H3, H5).
+- Specify a controlled real capture (calibration gate, source layout, haze levels, occlusion sweep) that can
+  test the claim against IMU-only dead reckoning.
+
+## Current status
+
+The track has been **on hold since 2026-10-18**.
+
+| Item | Status |
+|---|---|
+| H1 — beam line in the existing haze recording | Inconclusive: the recording has no separable beam centerline |
+| H2 / H2.1 — beam centerline front end | Supported in synthetic data (0.0119° vs. 49.2° for Hough at 16 DN) |
+| H3 — beam-line pose update | Supported in synthetic data (two beams: 0.674 m / 9.99° → 0.415 m / 3.06°) |
+| H5 — point-source P3P/PnP pose | Supported in synthetic data (four sources: 0.011 m / 0.36°; three sources can flip to a mirror pose; two give no solution) |
+| H4 — real point-source PnP capture | Not started: blocked at Gate 0 (OAK-D re-calibration and rectification check) |
+
+Details: `findings.md` (English summary), `_STATUS.md` (status, Korean), `research-log.md` (dated log,
+Korean). This repository covers work up to 2026-10-02 (`research-log.md` #1–#13); later work is not included.
+
+## Repository layout
+
+| Path | What |
+|---|---|
+| `findings.md` | Summary of results, lessons and open questions |
+| `_STATUS.md` | Track status, next action and blocker (Korean; the front matter is read by the author's note tooling) |
+| `research-log.md` | Dated, append-only decision and result log (Korean) |
+| `research-state.yaml` | Project state as of 2026-08-28; its hypothesis IDs (H1–H4) predate the experiment folder numbering below |
+| `beam_line_constraint_model.md` | Beam-line measurement model, observability and validation plan (Korean) |
+| `config/*.template.yaml` | Source and beam map templates; copy to the non-`.template` name after surveying |
+| `experiments/h1_beam_line_feasibility/` | H1: audit of the existing haze recording and a controlled beam-capture protocol |
+| `experiments/h2_projection_centroid_synthetic/` | H2: synthetic projection-distribution centerline extraction (raw initializer) |
+| `experiments/h2_1_scale_matched_synthetic/` | H2.1: scale-matched follow-up to H2 (protocol and analysis; uses the H2 script) |
+| `experiments/h3_pose_update_synthetic/` | H3: synthetic stereo beam-line pose update |
+| `experiments/h4_point_source_pnp_feasibility/` | H4: real point-source PnP protocol, capture plan and data-logging convention (not yet run) |
+| `experiments/h5_point_source_pose_synthetic/` | H5: synthetic P3P/PnP pose with 4/3/2 sources |
+| `src/` | Shared code: beam-line extraction, line geometry, Gate 0 check, rosbag sample extraction |
+| `literature/survey.md` | Focused literature survey and novelty boundary |
+| `to_human/progress-001.html` | Progress snapshot from 2026-08-28, before the switch to point sources as the primary claim |
+| `image.png` | Annotated view of the earlier haze test scene (robot and light source boxed) |
+| `CONTRIBUTING.md`, `.github/`, `.pre-commit-config.yaml` | Branch and commit rules, PR template, lint CI, pre-commit hooks |
+
+Each `experiments/*/` folder has a `protocol.md` written before the run and an `analysis.md` written after it.
+Run outputs go to `experiments/*/results/`, which is not tracked.
+
+## Reproducing the synthetic results
 
 ```bash
-git clone https://github.com/TECH-L1/Tyndall_phenomenon_NAV.git
-cd Tyndall_phenomenon_NAV
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install numpy scipy matplotlib "opencv-python<5"
 
-python3 -m venv .venv
-source .venv/bin/activate
-pip install rosbags opencv-python numpy depthai pyyaml
+python experiments/h2_projection_centroid_synthetic/code/run_synthetic.py
+python experiments/h2_projection_centroid_synthetic/code/run_synthetic.py \
+    --candidate-sigma 2 --output experiments/h2_1_scale_matched_synthetic/results
+python experiments/h3_pose_update_synthetic/code/test_geometry.py
+python experiments/h3_pose_update_synthetic/code/run_pose_map.py
+python experiments/h5_point_source_pose_synthetic/code/run_point_source_pnp.py
 ```
 
-The old bag (`tae1_0.db3`, ~3.4 GB) is not in this repo — it's too large for
-git. It also failed Gate 0 (see below), so it is not needed to proceed; the
-point is to capture fresh, verified data on this machine. Only copy it over
-(e.g. `scp`/USB) if you specifically want it for reference/comparison.
+The `run_*` scripts write `summary.json` and plots to the matching `experiments/*/results/` folder; the
+geometry test only prints. Expected medians:
 
-## Order of operations
+| Run | Expected result |
+|---|---|
+| H2 | Multi-centroid angle error 1.406° at 8 DN and 31.812° at 16 DN (the documented failure) |
+| H2.1 | Multi-centroid 0.0119° vs. Hough 49.2491° at 16 DN |
+| H3 geometry test | `geometry projection check: PASS` |
+| H3 | Two beams: 0.6738 m / 9.991° → 0.4153 m / 3.058° |
+| H5 | Four sources 0.011 m / 0.36°; three sources: correct candidate 0.013 m / 0.37°, wrong candidate 3.04 m / 164.6°; two sources 0/200 solved |
 
-Everything below is spelled out in
-`experiments/h4_point_source_pnp_feasibility/protocol.md` (methodology and
-gates) and `capture_plan.md` (physical layout, run sequence). This is just
-the command-line path through them.
+These numbers were reproduced on 2026-12-17 in a clean environment (Python 3.14, NumPy 2.5, SciPy 1.18,
+Matplotlib 3.11, OpenCV 4.14). Keep OpenCV below 5: with OpenCV 5.1 the H2 scripts stop with an `IndexError`
+in `src/beam_line.py` (`hough_longest_line`), because `cv2.HoughLinesP` returns a different array shape.
+`experiments/h3_pose_update_synthetic/code/make_rerun_recording.py` also needs `rerun-sdk` and was not
+re-checked.
+
+## Real-data capture (OAK-D)
+
+The full method is in `experiments/h4_point_source_pnp_feasibility/protocol.md` (calibration gate and
+evaluation) and `capture_plan.md` (layout and run order). This section is the command-line path through them,
+on an Ubuntu host with the OAK-D attached.
+
+```bash
+pip install rosbags numpy pyyaml depthai "opencv-python<5"
+```
 
 ### 1. Gate 0 — calibration (protocol.md Part A). Do not skip this.
 
-`research-log.md` #7 found that the old rig's `/left,right/image_rect`
-streams had a ~25 px constant vertical misalignment and a ~2.7% horizontal
-scale mismatch — invisible unless you specifically check for it, and enough
-to fake a false "light source disparity" signal. Everything below exists to
-catch that before it happens again.
+The earlier recording's `/left,right/image_rect` streams had a ~25 px constant vertical misalignment and a
+~2.7 % horizontal scale mismatch (`research-log.md` #7). That was enough to fake a light-source disparity,
+so every disparity-based step now waits for Gate 0.
 
-**A.1 — pull the OAK-D's current factory calibration (reference only):**
+- **A.1 — read the factory calibration (reference only):**
 
-```bash
-python3 -c "
-import depthai as dai
-with dai.Device() as device:
-    calib = device.readCalibration()
-    calib.eepromToJsonFile('oak_factory_calibration.json')
-print('saved oak_factory_calibration.json')
-"
-```
+  ```bash
+  python3 -c "
+  import depthai as dai
+  with dai.Device() as device:
+      calib = device.readCalibration()
+      calib.eepromToJsonFile('oak_factory_calibration.json')
+  print('saved oak_factory_calibration.json')
+  "
+  ```
 
-**A.1b — Path A, try first (2026-10-01 decision, `research-log.md` #10):**
-Luxonis's official `calibrate.py` (from `luxonis/depthai`) with a ChArUco
-board, 13-20 shots at 30cm-2m across varied angles, flashed straight to the
-OAK-D's EEPROM. This stays 100% consistent with the OAK-D's on-board SGBM
-stereo pipeline, unlike a calibration computed externally and only applied
-in post. See `experiments/h4_point_source_pnp_feasibility/protocol.md`
-A.1b for the full write-up.
+- **A.1b — Path A, try first:** Luxonis's `calibrate.py` (from `luxonis/depthai`) with a ChArUco board,
+  13–20 shots at 0.3–2 m and varied angles, written to the OAK-D EEPROM. This stays consistent with the
+  on-board stereo pipeline.
+- **A.2 — Path B, cross-check:** the pose grid in `protocol.md` A.2 (9x6 board, 40 mm squares, 32 shots at
+  1.0/2.0/3.5 m), then OpenCV `calibrateCamera` per camera, `stereoCalibrate` with `CALIB_FIX_INTRINSIC`, and
+  `stereoRectify`. A large baseline or focal-length mismatch with Path A points to a physical problem such as
+  a loose mount. There is no script for this step yet.
+- **A.3 — acceptance check:** record a few seconds of a static scene without light sources, extract one
+  left/right pair, then run:
 
-**A.2 — Path B, cross-check regardless of Path A's result.** Capture the
-pose grid in `protocol.md` Part A.2 (9x6 board, 40 mm squares, 32 shots
-across 1.0/2.0/3.5 m and varied tilts), then run OpenCV mono + stereo
-calibration as described there (`cv2.calibrateCamera` per camera, then
-`cv2.stereoCalibrate` with `CALIB_FIX_INTRINSIC`, then `cv2.stereoRectify`).
-Compare the recovered baseline/focal length against Path A's — a large
-mismatch flags a physical problem (loose mount, etc.), not just calibration
-noise. There isn't a canned script for this step yet — ask for one if you
-want it before shooting.
+  ```bash
+  python3 src/check_rectification.py path/to/static_left.png path/to/static_right.png
+  ```
 
-**A.3 — Gate 0 acceptance check**, using the new rectification: record a few
-seconds of a static scene (no light sources), extract one representative
-left/right pair, then:
+  It prints `GATE 0: PASS` or `GATE 0: FAIL` (pass: median vertical residual < 1 px and horizontal scale within
+  0.5 % of 1.0). On FAIL, fix the calibration or the mount before going on; do not correct for it afterwards.
 
-```bash
-python3 src/check_rectification.py path/to/static_left.png path/to/static_right.png
-```
-
-Read the printed `GATE 0: PASS` / `GATE 0: FAIL`. On FAIL, fix the
-calibration or rig mount before doing anything else — do not proceed to
-step 2 and do not try to "correct for it" post hoc.
-
-If you already have a rosbag2 recording and want to pull sample stereo pairs
-out of it first (mirrors how the old bag was audited):
+To pull sample stereo pairs out of an existing rosbag2 recording first:
 
 ```bash
 python3 src/extract_stereo_samples.py path/to/your.db3 ./samples --samples 20
 ```
 
-### 2. Point-source capture (once Gate 0 passes)
+### 2. Point-source capture (after Gate 0 passes)
 
-Follow `experiments/h4_point_source_pnp_feasibility/capture_plan.md`: 4
-non-collinear, non-coplanar LED sources, surveyed positions written into
-`config/point_source_map.yaml` (copy from `point_source_map.template.yaml`),
-then the clear -> low -> medium -> high haze + occlusion-sweep run sequence
-in that file.
+Follow `capture_plan.md`: four non-collinear, non-coplanar LED sources, with surveyed positions written into
+`config/point_source_map.yaml` (copy from `point_source_map.template.yaml`), then the clear → low → medium →
+high haze runs and the occlusion sweep. Sources are matched to the map by permutation-PnP; LED colors are only
+labels, because the stereo pair is monochrome. Recording and naming follow `data_logging.md`.
 
-### 3. After capture
+## Data
 
-Log what happened in `research-log.md` (new dated entry, same convention as
-existing ones — pre-register before you look at results where practical) and
-update `_STATUS.md`'s `next_action`/`blocker`.
+The earlier haze recording (`tae1_0.db3`, rosbag2, ~3.4 GB) is not in this repository because of its size.
+It has no ground-truth trajectory and failed the rectification check, so it is kept only as a negative/control
+sequence and is not needed to reproduce anything above. New captures are also kept outside git.
 
-## Layout
+## Contributing
 
-| Path | What |
-|---|---|
-| `_STATUS.md` | current state, next action, blocker |
-| `research-log.md` | dated, append-only decision/result log |
-| `findings.md` | structured summary: key results, lessons, open questions |
-| `beam_line_constraint_model.md` | beam-line measurement model (fallback/degraded-mode path) |
-| `config/*.template.yaml` | copy to the non-`.template` name after surveying |
-| `experiments/h1_beam_line_feasibility/` | beam-line design + real/synthetic feasibility runs |
-| `experiments/h2*/`, `h3*/` | synthetic centerline extraction and pose-fusion validation |
-| `experiments/h4_point_source_pnp_feasibility/` | primary claim: point-source PnP, protocol + capture plan + data logging convention |
-| `experiments/h5_point_source_pose_synthetic/` | synthetic P3P/PnP pose validation (4/3/2-source occlusion sweep) run before `h4`'s real capture |
-| `src/` | shared processing/diagnostic scripts |
+See `CONTRIBUTING.md` for branch names, Conventional Commits, and the pre-commit hooks (gitleaks, file size).

@@ -38,7 +38,7 @@ Four independently switchable LED point sources (needed for the occlusion
 sweep), each on its own small clamp/tripod so it can be repositioned and
 surveyed independently.
 
-| ID | Color | Placement (relative to camera start position) | Why |
+| ID | Color (human label only, not used for ID — monochrome stereo, `protocol.md` B.2) | Placement (relative to camera start position) | Why |
 |---|---|---|---|
 | `src_01` | red | near, left, ~1.5 m depth | near/left anchor |
 | `src_02` | green | near, right, ~1.5 m depth, different lateral offset than src_01 | near/right anchor, breaks left-right symmetry |
@@ -71,8 +71,8 @@ the session is spent:
 
 1. **Static, no sources, clear air.** Gate 0 check (protocol.md A.3). Must
    pass before anything below is attempted.
-2. **Clear air, all 4 on**, full path. Confirms color-ID correspondence with
-   no haze confound, and gives the best-case (highest-SNR) PnP accuracy
+2. **Clear air, all 4 on**, full path. Confirms permutation-PnP correspondence
+   with no haze confound, and gives the best-case (highest-SNR) PnP accuracy
    number to compare everything else against.
 3. **Low haze, all 4 on**, full path.
 4. **Medium haze, all 4 on**, full path — repeat 5x (primary operating
