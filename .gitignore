@@ -5,3 +5,7 @@ data/
 experiments/*/results/
 remotesensing-17-00266-ag.png
 thermal-imaging-opportunities.jpg
+.env
+.env.*
+!.env.example
+.DS_Store
