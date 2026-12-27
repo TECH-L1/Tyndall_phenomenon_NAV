@@ -1,0 +1,590 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-09-28T18:44:55",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.6",
+    "schematic_parity": [],
+    "source": "tyndall_h4_led_driver.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "풋프린트 R_BLU",
+                    "pos": {
+                        "x": 36.0,
+                        "y": 63.0
+                    },
+                    "uuid": "4b05f8d9-2799-444f-a81f-f1965167badd"
+                },
+                {
+                    "description": "풋프린트 RV_BLU",
+                    "pos": {
+                        "x": 56.0,
+                        "y": 63.0
+                    },
+                    "uuid": "519fdaa8-7a31-4381-b003-d09d685aef95"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "2의 PTH 패드[BLU_WIPER]R_BLU",
+                    "pos": {
+                        "x": 46.16,
+                        "y": 63.0
+                    },
+                    "uuid": "6eac8e5e-0f40-44d1-932a-f99a20be29eb"
+                },
+                {
+                    "description": "풋프린트 RV_BLU",
+                    "pos": {
+                        "x": 56.0,
+                        "y": 63.0
+                    },
+                    "uuid": "519fdaa8-7a31-4381-b003-d09d685aef95"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "풋프린트 R_GRN",
+                    "pos": {
+                        "x": 36.0,
+                        "y": 44.0
+                    },
+                    "uuid": "53c50085-9351-4ad7-833d-cda6490ca7e5"
+                },
+                {
+                    "description": "풋프린트 RV_GRN",
+                    "pos": {
+                        "x": 56.0,
+                        "y": 44.0
+                    },
+                    "uuid": "c8b6b217-6207-4f80-a570-055d09d7fb9f"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "2의 PTH 패드[GRN_WIPER]R_GRN",
+                    "pos": {
+                        "x": 46.16,
+                        "y": 44.0
+                    },
+                    "uuid": "82c4a129-cbcd-489b-9b26-4b09556f4644"
+                },
+                {
+                    "description": "풋프린트 RV_GRN",
+                    "pos": {
+                        "x": 56.0,
+                        "y": 44.0
+                    },
+                    "uuid": "c8b6b217-6207-4f80-a570-055d09d7fb9f"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "풋프린트 R_RED",
+                    "pos": {
+                        "x": 36.0,
+                        "y": 25.0
+                    },
+                    "uuid": "6e33b0f4-68da-419c-8bf2-b033efdea851"
+                },
+                {
+                    "description": "풋프린트 RV_RED",
+                    "pos": {
+                        "x": 56.0,
+                        "y": 25.0
+                    },
+                    "uuid": "b931917b-a384-43e1-930a-ef6022609893"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "2의 PTH 패드[RED_WIPER]R_RED",
+                    "pos": {
+                        "x": 46.16,
+                        "y": 25.0
+                    },
+                    "uuid": "ca13d6fa-10cd-4e53-8083-c222c0927f68"
+                },
+                {
+                    "description": "풋프린트 RV_RED",
+                    "pos": {
+                        "x": 56.0,
+                        "y": 25.0
+                    },
+                    "uuid": "b931917b-a384-43e1-930a-ef6022609893"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "풋프린트 R_WHT",
+                    "pos": {
+                        "x": 36.0,
+                        "y": 82.0
+                    },
+                    "uuid": "722a4fa3-c747-4326-9de5-91a7a780e01e"
+                },
+                {
+                    "description": "풋프린트 RV_WHT",
+                    "pos": {
+                        "x": 56.0,
+                        "y": 82.0
+                    },
+                    "uuid": "da57a83b-5a5a-490d-8e72-6152cd8354bd"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "2의 PTH 패드[WHT_WIPER]R_WHT",
+                    "pos": {
+                        "x": 46.16,
+                        "y": 82.0
+                    },
+                    "uuid": "8fdda7a2-4471-486e-8cc5-34e1f82f1d4c"
+                },
+                {
+                    "description": "풋프린트 RV_WHT",
+                    "pos": {
+                        "x": 56.0,
+                        "y": 82.0
+                    },
+                    "uuid": "da57a83b-5a5a-490d-8e72-6152cd8354bd"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "직사각형 of R_BLU on F.Silkscreen",
+                    "pos": {
+                        "x": 37.81,
+                        "y": 61.63
+                    },
+                    "uuid": "3dfd12bf-d170-4d2b-b696-2b64ae59bde5"
+                },
+                {
+                    "description": "세그먼트 of RV_BLU on F.Silkscreen",
+                    "pos": {
+                        "x": 44.28,
+                        "y": 68.62
+                    },
+                    "uuid": "3f92557d-1877-4a49-a6b9-0e860bad40ca"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of RV_WHT on F.Silkscreen",
+                    "pos": {
+                        "x": 44.28,
+                        "y": 87.62
+                    },
+                    "uuid": "730b2c79-a432-46cb-a7d6-487c348917e6"
+                },
+                {
+                    "description": "직사각형 of R_WHT on F.Silkscreen",
+                    "pos": {
+                        "x": 37.81,
+                        "y": 80.63
+                    },
+                    "uuid": "b4ee1f8a-05ab-470d-84fb-7154d3c2ee8b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of RV_WHT on F.Silkscreen",
+                    "pos": {
+                        "x": 44.28,
+                        "y": 87.62
+                    },
+                    "uuid": "730b2c79-a432-46cb-a7d6-487c348917e6"
+                },
+                {
+                    "description": "세그먼트 of R_WHT on F.Silkscreen",
+                    "pos": {
+                        "x": 45.12,
+                        "y": 82.0
+                    },
+                    "uuid": "7933be12-99a0-443e-a4ab-25f807dad602"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "직사각형 of R_WHT on F.Silkscreen",
+                    "pos": {
+                        "x": 37.81,
+                        "y": 80.63
+                    },
+                    "uuid": "b4ee1f8a-05ab-470d-84fb-7154d3c2ee8b"
+                },
+                {
+                    "description": "세그먼트 of RV_WHT on F.Silkscreen",
+                    "pos": {
+                        "x": 51.68,
+                        "y": 81.38
+                    },
+                    "uuid": "c97125d9-1a92-455f-b5fc-c9e6a6a22df2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of RV_GRN on F.Silkscreen",
+                    "pos": {
+                        "x": 44.28,
+                        "y": 49.62
+                    },
+                    "uuid": "7108207a-3633-48b6-885c-fce4942f5094"
+                },
+                {
+                    "description": "세그먼트 of R_GRN on F.Silkscreen",
+                    "pos": {
+                        "x": 45.12,
+                        "y": 44.0
+                    },
+                    "uuid": "8de8c5ff-2477-4d19-845d-a8c86c0be869"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of RV_GRN on F.Silkscreen",
+                    "pos": {
+                        "x": 44.28,
+                        "y": 49.62
+                    },
+                    "uuid": "7108207a-3633-48b6-885c-fce4942f5094"
+                },
+                {
+                    "description": "직사각형 of R_GRN on F.Silkscreen",
+                    "pos": {
+                        "x": 37.81,
+                        "y": 42.63
+                    },
+                    "uuid": "82670d3f-4228-41ca-9cd0-27b9a16b7274"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "직사각형 of R_GRN on F.Silkscreen",
+                    "pos": {
+                        "x": 37.81,
+                        "y": 42.63
+                    },
+                    "uuid": "82670d3f-4228-41ca-9cd0-27b9a16b7274"
+                },
+                {
+                    "description": "세그먼트 of RV_GRN on F.Silkscreen",
+                    "pos": {
+                        "x": 51.68,
+                        "y": 43.38
+                    },
+                    "uuid": "dea8524d-aea4-4978-9e9e-e1fdcfb6dda2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "직사각형 of R_RED on F.Silkscreen",
+                    "pos": {
+                        "x": 37.81,
+                        "y": 23.63
+                    },
+                    "uuid": "6eb95b23-2015-4bdb-9713-da1940779b20"
+                },
+                {
+                    "description": "세그먼트 of RV_RED on F.Silkscreen",
+                    "pos": {
+                        "x": 44.28,
+                        "y": 30.62
+                    },
+                    "uuid": "cf982afd-ed68-45cf-a7b5-b0f43eec467d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of R_RED on F.Silkscreen",
+                    "pos": {
+                        "x": 45.12,
+                        "y": 25.0
+                    },
+                    "uuid": "ab472309-959b-4454-a499-154b34ae2074"
+                },
+                {
+                    "description": "세그먼트 of RV_RED on F.Silkscreen",
+                    "pos": {
+                        "x": 44.28,
+                        "y": 30.62
+                    },
+                    "uuid": "cf982afd-ed68-45cf-a7b5-b0f43eec467d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of RV_RED on F.Silkscreen",
+                    "pos": {
+                        "x": 51.68,
+                        "y": 24.38
+                    },
+                    "uuid": "36db07e4-72bb-40bc-8c0f-f63705f1a8c3"
+                },
+                {
+                    "description": "직사각형 of R_RED on F.Silkscreen",
+                    "pos": {
+                        "x": 37.81,
+                        "y": 23.63
+                    },
+                    "uuid": "6eb95b23-2015-4bdb-9713-da1940779b20"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of RV_BLU on F.Silkscreen",
+                    "pos": {
+                        "x": 44.28,
+                        "y": 68.62
+                    },
+                    "uuid": "3f92557d-1877-4a49-a6b9-0e860bad40ca"
+                },
+                {
+                    "description": "세그먼트 of R_BLU on F.Silkscreen",
+                    "pos": {
+                        "x": 45.12,
+                        "y": 63.0
+                    },
+                    "uuid": "a895e7e8-657e-48d2-baa8-114318b2e1c0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of RV_BLU on F.Silkscreen",
+                    "pos": {
+                        "x": 51.68,
+                        "y": 62.38
+                    },
+                    "uuid": "2ff74a7b-698a-4f60-a251-8167bad26c0a"
+                },
+                {
+                    "description": "직사각형 of R_BLU on F.Silkscreen",
+                    "pos": {
+                        "x": 37.81,
+                        "y": 61.63
+                    },
+                    "uuid": "3dfd12bf-d170-4d2b-b696-2b64ae59bde5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "세그먼트 of RV_BLU on F.Silkscreen",
+                    "pos": {
+                        "x": 51.68,
+                        "y": 62.38
+                    },
+                    "uuid": "2ff74a7b-698a-4f60-a251-8167bad26c0a"
+                },
+                {
+                    "description": "2의 PTH 패드[BLU_WIPER]R_BLU",
+                    "pos": {
+                        "x": 46.16,
+                        "y": 63.0
+                    },
+                    "uuid": "6eac8e5e-0f40-44d1-932a-f99a20be29eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "세그먼트 of RV_WHT on F.Silkscreen",
+                    "pos": {
+                        "x": 51.68,
+                        "y": 81.38
+                    },
+                    "uuid": "c97125d9-1a92-455f-b5fc-c9e6a6a22df2"
+                },
+                {
+                    "description": "2의 PTH 패드[WHT_WIPER]R_WHT",
+                    "pos": {
+                        "x": 46.16,
+                        "y": 82.0
+                    },
+                    "uuid": "8fdda7a2-4471-486e-8cc5-34e1f82f1d4c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "세그먼트 of RV_GRN on F.Silkscreen",
+                    "pos": {
+                        "x": 51.68,
+                        "y": 43.38
+                    },
+                    "uuid": "dea8524d-aea4-4978-9e9e-e1fdcfb6dda2"
+                },
+                {
+                    "description": "2의 PTH 패드[GRN_WIPER]R_GRN",
+                    "pos": {
+                        "x": 46.16,
+                        "y": 44.0
+                    },
+                    "uuid": "82c4a129-cbcd-489b-9b26-4b09556f4644"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "세그먼트 of RV_RED on F.Silkscreen",
+                    "pos": {
+                        "x": 51.68,
+                        "y": 24.38
+                    },
+                    "uuid": "36db07e4-72bb-40bc-8c0f-f63705f1a8c3"
+                },
+                {
+                    "description": "2의 PTH 패드[RED_WIPER]R_RED",
+                    "pos": {
+                        "x": 46.16,
+                        "y": 25.0
+                    },
+                    "uuid": "ca13d6fa-10cd-4e53-8083-c222c0927f68"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

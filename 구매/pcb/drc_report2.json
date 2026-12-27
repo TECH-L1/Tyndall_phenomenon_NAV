@@ -1,0 +1,935 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-09-28T17:49:10",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.6",
+    "schematic_parity": [],
+    "source": "tyndall_h4_led_driver.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "두 개의 네트를 단락시키는 개체 (네트 BATT_POS_6V 와 GND_RETURN)",
+            "items": [
+                {
+                    "description": "배선 [BATT_POS_6V] on B.Cu, 길이 7.0000 mm",
+                    "pos": {
+                        "x": 15.0,
+                        "y": 15.0
+                    },
+                    "uuid": "a4369489-4055-4c2d-b366-44dcf6212f1e"
+                },
+                {
+                    "description": "2의 PTH 패드[GND_RETURN]J1",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 15.0
+                    },
+                    "uuid": "d931a4b6-bf4e-4153-86a5-f8ddba1cb247"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "두 개의 네트를 단락시키는 개체 (네트 BLU_SW_R 와 BATT_POS_6V)",
+            "items": [
+                {
+                    "description": "배선 [BLU_SW_R] on F.Cu, 길이 25.0000 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 85.0
+                    },
+                    "uuid": "540ca202-12c8-42f4-adcb-c26bd002854b"
+                },
+                {
+                    "description": "2의 PTH 패드[BATT_POS_6V]SW_BLU",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 85.0
+                    },
+                    "uuid": "928b0281-92b5-44f2-80dc-31881be44561"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "두 개의 네트를 단락시키는 개체 (네트 RED_SW_R 와 )",
+            "items": [
+                {
+                    "description": "배선 [RED_SW_R] on F.Cu, 길이 25.0000 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 35.0
+                    },
+                    "uuid": "6b0e065b-5af8-4166-88b3-924de1696808"
+                },
+                {
+                    "description": "[<no net>]의 PTH 패드SW_RED",
+                    "pos": {
+                        "x": 26.1,
+                        "y": 35.0
+                    },
+                    "uuid": "9ee8df7a-5942-45cd-aacd-2fe469735362"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Tracks crossing",
+            "items": [
+                {
+                    "description": "배선 [GND_RETURN] on B.Cu, 길이 90.0000 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 15.0
+                    },
+                    "uuid": "170467d4-bd53-41a3-af55-7343c82a7d93"
+                },
+                {
+                    "description": "배선 [BATT_POS_6V] on B.Cu, 길이 7.0000 mm",
+                    "pos": {
+                        "x": 15.0,
+                        "y": 15.0
+                    },
+                    "uuid": "a4369489-4055-4c2d-b366-44dcf6212f1e"
+                }
+            ],
+            "severity": "error",
+            "type": "tracks_crossing"
+        },
+        {
+            "description": "두 개의 네트를 단락시키는 개체 (네트  와 WHT_SW_R)",
+            "items": [
+                {
+                    "description": "[<no net>]의 PTH 패드SW_WHT",
+                    "pos": {
+                        "x": 26.1,
+                        "y": 110.0
+                    },
+                    "uuid": "93cdf517-e2ec-4af2-a9f0-d310bf6c0380"
+                },
+                {
+                    "description": "배선 [WHT_SW_R] on F.Cu, 길이 25.0000 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 110.0
+                    },
+                    "uuid": "a417a290-ca97-44c0-b386-7e9e36a772b6"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "두 개의 네트를 단락시키는 개체 (네트 BATT_POS_6V 와 GRN_SW_R)",
+            "items": [
+                {
+                    "description": "비아 [BATT_POS_6V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 60.0
+                    },
+                    "uuid": "371a8e16-1343-4821-9e96-d7940fc292aa"
+                },
+                {
+                    "description": "배선 [GRN_SW_R] on F.Cu, 길이 25.0000 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 60.0
+                    },
+                    "uuid": "c8c2d40c-1b1c-4dbd-8559-be03076788f0"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "후면 솔더 마스크 조리개는 다른 네트를 가진 항목을 연결합니다",
+            "items": [
+                {
+                    "description": "배선 [BATT_POS_6V] on B.Cu, 길이 7.0000 mm",
+                    "pos": {
+                        "x": 15.0,
+                        "y": 15.0
+                    },
+                    "uuid": "a4369489-4055-4c2d-b366-44dcf6212f1e"
+                },
+                {
+                    "description": "2의 PTH 패드[GND_RETURN]J1",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 15.0
+                    },
+                    "uuid": "d931a4b6-bf4e-4153-86a5-f8ddba1cb247"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다",
+            "items": [
+                {
+                    "description": "배선 [BLU_SW_R] on F.Cu, 길이 25.0000 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 85.0
+                    },
+                    "uuid": "540ca202-12c8-42f4-adcb-c26bd002854b"
+                },
+                {
+                    "description": "2의 PTH 패드[BATT_POS_6V]SW_BLU",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 85.0
+                    },
+                    "uuid": "928b0281-92b5-44f2-80dc-31881be44561"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다",
+            "items": [
+                {
+                    "description": "배선 [BLU_SW_R] on F.Cu, 길이 25.0000 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 85.0
+                    },
+                    "uuid": "540ca202-12c8-42f4-adcb-c26bd002854b"
+                },
+                {
+                    "description": "[<no net>]의 PTH 패드SW_BLU",
+                    "pos": {
+                        "x": 26.1,
+                        "y": 85.0
+                    },
+                    "uuid": "016fff1f-7462-43e2-8571-a33213051dba"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다",
+            "items": [
+                {
+                    "description": "배선 [BLU_SW_R] on F.Cu, 길이 25.0000 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 85.0
+                    },
+                    "uuid": "540ca202-12c8-42f4-adcb-c26bd002854b"
+                },
+                {
+                    "description": "3의 PTH 패드[<no net>]SW_BLU",
+                    "pos": {
+                        "x": 24.0,
+                        "y": 85.0
+                    },
+                    "uuid": "6715961a-a74c-474c-a119-67f110e544b4"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다",
+            "items": [
+                {
+                    "description": "배선 [RED_SW_R] on F.Cu, 길이 25.0000 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 35.0
+                    },
+                    "uuid": "6b0e065b-5af8-4166-88b3-924de1696808"
+                },
+                {
+                    "description": "2의 PTH 패드[BATT_POS_6V]SW_RED",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 35.0
+                    },
+                    "uuid": "0ddeb3a2-42e1-4e6f-b3fe-765ed938bedd"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다",
+            "items": [
+                {
+                    "description": "배선 [WHT_SW_R] on F.Cu, 길이 25.0000 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 110.0
+                    },
+                    "uuid": "a417a290-ca97-44c0-b386-7e9e36a772b6"
+                },
+                {
+                    "description": "2의 PTH 패드[BATT_POS_6V]SW_WHT",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 110.0
+                    },
+                    "uuid": "2487e5fb-fb2a-4f21-914e-7ac23e20315c"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다",
+            "items": [
+                {
+                    "description": "배선 [RED_SW_R] on F.Cu, 길이 25.0000 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 35.0
+                    },
+                    "uuid": "6b0e065b-5af8-4166-88b3-924de1696808"
+                },
+                {
+                    "description": "[<no net>]의 PTH 패드SW_RED",
+                    "pos": {
+                        "x": 26.1,
+                        "y": 35.0
+                    },
+                    "uuid": "9ee8df7a-5942-45cd-aacd-2fe469735362"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다",
+            "items": [
+                {
+                    "description": "배선 [WHT_SW_R] on F.Cu, 길이 25.0000 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 110.0
+                    },
+                    "uuid": "a417a290-ca97-44c0-b386-7e9e36a772b6"
+                },
+                {
+                    "description": "[<no net>]의 PTH 패드SW_WHT",
+                    "pos": {
+                        "x": 26.1,
+                        "y": 110.0
+                    },
+                    "uuid": "93cdf517-e2ec-4af2-a9f0-d310bf6c0380"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다",
+            "items": [
+                {
+                    "description": "배선 [RED_SW_R] on F.Cu, 길이 25.0000 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 35.0
+                    },
+                    "uuid": "6b0e065b-5af8-4166-88b3-924de1696808"
+                },
+                {
+                    "description": "3의 PTH 패드[<no net>]SW_RED",
+                    "pos": {
+                        "x": 24.0,
+                        "y": 35.0
+                    },
+                    "uuid": "8f1c93f9-2640-4a92-9086-cd8e419c0e30"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다",
+            "items": [
+                {
+                    "description": "배선 [WHT_SW_R] on F.Cu, 길이 25.0000 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 110.0
+                    },
+                    "uuid": "a417a290-ca97-44c0-b386-7e9e36a772b6"
+                },
+                {
+                    "description": "3의 PTH 패드[<no net>]SW_WHT",
+                    "pos": {
+                        "x": 24.0,
+                        "y": 110.0
+                    },
+                    "uuid": "1c65c883-27bc-482c-af59-34fb57330fae"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다",
+            "items": [
+                {
+                    "description": "배선 [GRN_SW_R] on F.Cu, 길이 25.0000 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 60.0
+                    },
+                    "uuid": "c8c2d40c-1b1c-4dbd-8559-be03076788f0"
+                },
+                {
+                    "description": "2의 PTH 패드[BATT_POS_6V]SW_GRN",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 60.0
+                    },
+                    "uuid": "df063518-dd92-4367-9ec7-f596eb0d9e53"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다",
+            "items": [
+                {
+                    "description": "배선 [GRN_SW_R] on F.Cu, 길이 25.0000 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 60.0
+                    },
+                    "uuid": "c8c2d40c-1b1c-4dbd-8559-be03076788f0"
+                },
+                {
+                    "description": "[<no net>]의 PTH 패드SW_GRN",
+                    "pos": {
+                        "x": 26.1,
+                        "y": 60.0
+                    },
+                    "uuid": "88b8569c-5bdd-491f-b005-467b31751cd0"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다",
+            "items": [
+                {
+                    "description": "배선 [GRN_SW_R] on F.Cu, 길이 25.0000 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 60.0
+                    },
+                    "uuid": "c8c2d40c-1b1c-4dbd-8559-be03076788f0"
+                },
+                {
+                    "description": "3의 PTH 패드[<no net>]SW_GRN",
+                    "pos": {
+                        "x": 24.0,
+                        "y": 60.0
+                    },
+                    "uuid": "c27d07bb-37d8-43ee-8694-0f465a6704cb"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "비아 [BATT_POS_6V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 60.0
+                    },
+                    "uuid": "371a8e16-1343-4821-9e96-d7940fc292aa"
+                },
+                {
+                    "description": "2의 PTH 패드[BATT_POS_6V]SW_GRN",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 60.0
+                    },
+                    "uuid": "df063518-dd92-4367-9ec7-f596eb0d9e53"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "비아 [BATT_POS_6V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 85.0
+                    },
+                    "uuid": "85b88bca-f8ed-46e1-bb44-d4eb6c1b6ff9"
+                },
+                {
+                    "description": "2의 PTH 패드[BATT_POS_6V]SW_BLU",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 85.0
+                    },
+                    "uuid": "928b0281-92b5-44f2-80dc-31881be44561"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "1의 PTH 패드[BATT_POS_6V]J1",
+                    "pos": {
+                        "x": 15.0,
+                        "y": 15.0
+                    },
+                    "uuid": "079f669d-6bb8-42be-83ac-f8d24c0f2f8d"
+                },
+                {
+                    "description": "비아 [BATT_POS_6V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 15.0,
+                        "y": 15.0
+                    },
+                    "uuid": "b4716ad0-d683-4804-a246-099a6dcaea06"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "2의 PTH 패드[BATT_POS_6V]SW_RED",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 35.0
+                    },
+                    "uuid": "0ddeb3a2-42e1-4e6f-b3fe-765ed938bedd"
+                },
+                {
+                    "description": "비아 [BATT_POS_6V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 35.0
+                    },
+                    "uuid": "b84a3636-1baa-46ce-b956-c7861558179b"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "2의 PTH 패드[BATT_POS_6V]SW_WHT",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 110.0
+                    },
+                    "uuid": "2487e5fb-fb2a-4f21-914e-7ac23e20315c"
+                },
+                {
+                    "description": "비아 [BATT_POS_6V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 110.0
+                    },
+                    "uuid": "f101f836-3758-43fc-a040-846346b3b248"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "비아 [GND_RETURN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 85.0
+                    },
+                    "uuid": "29ecf74a-59a9-4cff-ac7f-9d27c05ad5c3"
+                },
+                {
+                    "description": "2의 PTH 패드[GND_RETURN]J_BLU",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 85.0
+                    },
+                    "uuid": "4f67797a-edcf-4dc2-888f-c6de6eeececb"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "비아 [GND_RETURN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 35.0
+                    },
+                    "uuid": "53a0be98-3605-471c-827f-db3358af34a3"
+                },
+                {
+                    "description": "2의 PTH 패드[GND_RETURN]J_RED",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 35.0
+                    },
+                    "uuid": "a0fc9534-c3b2-4197-9d07-c08c151177a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "2의 PTH 패드[GND_RETURN]J_WHT",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 110.0
+                    },
+                    "uuid": "4135d604-7432-4fc7-b50e-4c6d92e0ad00"
+                },
+                {
+                    "description": "비아 [GND_RETURN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 110.0
+                    },
+                    "uuid": "8272c9c8-756e-431b-8d77-0dbeb93f6ecb"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "비아 [GND_RETURN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 15.0
+                    },
+                    "uuid": "a0a8f757-52b2-4cd0-bacf-21b1a515924a"
+                },
+                {
+                    "description": "2의 PTH 패드[GND_RETURN]J1",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 15.0
+                    },
+                    "uuid": "d931a4b6-bf4e-4153-86a5-f8ddba1cb247"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "2의 PTH 패드[GND_RETURN]J_GRN",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 60.0
+                    },
+                    "uuid": "ba00d1d8-d0d1-49b5-bae9-ff02bf60b77b"
+                },
+                {
+                    "description": "비아 [GND_RETURN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 60.0
+                    },
+                    "uuid": "e0bc6d36-659e-459b-a61b-93d7a7a4c2f3"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "2의 PTH 패드[GND_RETURN]J_WHT",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 110.0
+                    },
+                    "uuid": "4135d604-7432-4fc7-b50e-4c6d92e0ad00"
+                },
+                {
+                    "description": "비아 [GND_RETURN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 110.0
+                    },
+                    "uuid": "8272c9c8-756e-431b-8d77-0dbeb93f6ecb"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "비아 [GND_RETURN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 35.0
+                    },
+                    "uuid": "53a0be98-3605-471c-827f-db3358af34a3"
+                },
+                {
+                    "description": "2의 PTH 패드[GND_RETURN]J_RED",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 35.0
+                    },
+                    "uuid": "a0fc9534-c3b2-4197-9d07-c08c151177a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "비아 [BATT_POS_6V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 85.0
+                    },
+                    "uuid": "85b88bca-f8ed-46e1-bb44-d4eb6c1b6ff9"
+                },
+                {
+                    "description": "2의 PTH 패드[BATT_POS_6V]SW_BLU",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 85.0
+                    },
+                    "uuid": "928b0281-92b5-44f2-80dc-31881be44561"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "1의 PTH 패드[BATT_POS_6V]J1",
+                    "pos": {
+                        "x": 15.0,
+                        "y": 15.0
+                    },
+                    "uuid": "079f669d-6bb8-42be-83ac-f8d24c0f2f8d"
+                },
+                {
+                    "description": "비아 [BATT_POS_6V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 15.0,
+                        "y": 15.0
+                    },
+                    "uuid": "b4716ad0-d683-4804-a246-099a6dcaea06"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "비아 [GND_RETURN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 15.0
+                    },
+                    "uuid": "a0a8f757-52b2-4cd0-bacf-21b1a515924a"
+                },
+                {
+                    "description": "2의 PTH 패드[GND_RETURN]J1",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 15.0
+                    },
+                    "uuid": "d931a4b6-bf4e-4153-86a5-f8ddba1cb247"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "2의 PTH 패드[BATT_POS_6V]SW_WHT",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 110.0
+                    },
+                    "uuid": "2487e5fb-fb2a-4f21-914e-7ac23e20315c"
+                },
+                {
+                    "description": "비아 [BATT_POS_6V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 110.0
+                    },
+                    "uuid": "f101f836-3758-43fc-a040-846346b3b248"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "비아 [GND_RETURN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 85.0
+                    },
+                    "uuid": "29ecf74a-59a9-4cff-ac7f-9d27c05ad5c3"
+                },
+                {
+                    "description": "2의 PTH 패드[GND_RETURN]J_BLU",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 85.0
+                    },
+                    "uuid": "4f67797a-edcf-4dc2-888f-c6de6eeececb"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "2의 PTH 패드[GND_RETURN]J_GRN",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 60.0
+                    },
+                    "uuid": "ba00d1d8-d0d1-49b5-bae9-ff02bf60b77b"
+                },
+                {
+                    "description": "비아 [GND_RETURN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 60.0
+                    },
+                    "uuid": "e0bc6d36-659e-459b-a61b-93d7a7a4c2f3"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "2의 PTH 패드[BATT_POS_6V]SW_RED",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 35.0
+                    },
+                    "uuid": "0ddeb3a2-42e1-4e6f-b3fe-765ed938bedd"
+                },
+                {
+                    "description": "비아 [BATT_POS_6V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 35.0
+                    },
+                    "uuid": "b84a3636-1baa-46ce-b956-c7861558179b"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        },
+        {
+            "description": "Drilled holes co-located",
+            "items": [
+                {
+                    "description": "비아 [BATT_POS_6V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 60.0
+                    },
+                    "uuid": "371a8e16-1343-4821-9e96-d7940fc292aa"
+                },
+                {
+                    "description": "2의 PTH 패드[BATT_POS_6V]SW_GRN",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 60.0
+                    },
+                    "uuid": "df063518-dd92-4367-9ec7-f596eb0d9e53"
+                }
+            ],
+            "severity": "warning",
+            "type": "holes_co_located"
+        }
+    ]
+}
