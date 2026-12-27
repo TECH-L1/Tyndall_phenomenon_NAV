@@ -1,0 +1,1 @@
+max relative |J_num - J_analytic| over frames {0,200,399}, 4 beams, 2 cams: 1.50e-10
