@@ -1,0 +1,259 @@
+# 손 계산 검증 출력 (2026-10-13, 사후). 스크립트: pipeline/hand_check/*.py. 시뮬레이터 결과를 읽기만 하며 새 시뮬레이션은 하지 않는다(B0 소거 시험은 results_posthoc/b0_noise_ablation.md).
+
+===== hand_geom.py =====
+T1 pose frame0 [ 0.   -0.    0.85] [ 0.  0. -0.  1.] frame 100 [ 0.   -0.    0.85] frame 200 [ 0.675 -0.     0.85 ] [ 0.675 -0.     0.85 ]
+--- frame 0
+src 1 pix [253.3333 232.    ] depth Z 1.5 beam angle deg 67.7 seg px 157.0
+src 2 pix [430.5882 190.5882] depth Z 1.7 beam angle deg 79.4 seg px 56.8
+src 3 pix [334.6667 173.3333] depth Z 3.0 beam angle deg 153.2 seg px 6.2
+src 4 pix [303.6364 112.7273] depth Z 2.2 beam angle deg -36.6 seg px 32.5
+--- frame 200
+src 1 pix [135.917  263.1503] depth Z 0.76 beam angle deg -79.2 seg px 893.9
+src 2 pix [442.4693 185.4336] depth Z 1.098 beam angle deg 27.3 seg px 657.9
+src 3 pix [288.5205 165.3982] depth Z 2.312 beam angle deg -161.8 seg px 5.5
+src 4 pix [244.6344  70.5117] depth Z 1.483 beam angle deg -67.0 seg px 119.4
+
+===== hand_fisher.py =====
+===== frame 0
+all4                 beam=False single-epoch sigma (0.5px,1deg): pos    8.19 mm att  0.250 deg | assumed (1px,3deg): pos   16.38 mm att  0.500 deg
+all4                 beam=True  single-epoch sigma (0.5px,1deg): pos    5.11 mm att  0.175 deg | assumed (1px,3deg): pos   11.93 mm att  0.387 deg
+pair_wide(1,4)       beam=False single-epoch sigma (0.5px,1deg): pos   80.07 mm att  1.711 deg | assumed (1px,3deg): pos  160.14 mm att  3.421 deg
+pair_wide(1,4)       beam=True  single-epoch sigma (0.5px,1deg): pos   13.10 mm att  0.349 deg | assumed (1px,3deg): pos   34.29 mm att  0.890 deg
+pair_narrow(1,2)     beam=False single-epoch sigma (0.5px,1deg): pos  136.61 mm att  4.380 deg | assumed (1px,3deg): pos  273.22 mm att  8.759 deg
+pair_narrow(1,2)     beam=True  single-epoch sigma (0.5px,1deg): pos   16.67 mm att  0.619 deg | assumed (1px,3deg): pos   48.93 mm att  1.809 deg
+missing3(no src4)    beam=False single-epoch sigma (0.5px,1deg): pos   15.07 mm att  0.479 deg | assumed (1px,3deg): pos   30.13 mm att  0.958 deg
+missing3(no src4)    beam=True  single-epoch sigma (0.5px,1deg): pos    5.59 mm att  0.198 deg | assumed (1px,3deg): pos   13.85 mm att  0.467 deg
+===== frame 200
+all4                 beam=False single-epoch sigma (0.5px,1deg): pos    3.81 mm att  0.178 deg | assumed (1px,3deg): pos    7.62 mm att  0.356 deg
+all4                 beam=True  single-epoch sigma (0.5px,1deg): pos    2.86 mm att  0.141 deg | assumed (1px,3deg): pos    6.49 mm att  0.312 deg
+pair_wide(1,4)       beam=False single-epoch sigma (0.5px,1deg): pos   23.44 mm att  0.754 deg | assumed (1px,3deg): pos   46.89 mm att  1.508 deg
+pair_wide(1,4)       beam=True  single-epoch sigma (0.5px,1deg): pos   18.64 mm att  0.651 deg | assumed (1px,3deg): pos   42.46 mm att  1.509 deg
+pair_narrow(1,2)     beam=False single-epoch sigma (0.5px,1deg): pos   31.10 mm att  1.499 deg | assumed (1px,3deg): pos   62.20 mm att  2.998 deg
+pair_narrow(1,2)     beam=True  single-epoch sigma (0.5px,1deg): pos    5.45 mm att  0.317 deg | assumed (1px,3deg): pos   15.76 mm att  0.906 deg
+missing3(no src4)    beam=False single-epoch sigma (0.5px,1deg): pos    7.71 mm att  0.368 deg | assumed (1px,3deg): pos   15.41 mm att  0.737 deg
+missing3(no src4)    beam=True  single-epoch sigma (0.5px,1deg): pos    3.36 mm att  0.174 deg | assumed (1px,3deg): pos    8.54 mm att  0.429 deg
+--- per-axis attitude sigma deg (body axes x fwd,y left,z up) frame 0, 0.5px, 1deg
+all4 False pos sig mm [4.2504 5.3952 4.4629] att sig deg [0.1393 0.1333 0.1591]
+all4 True pos sig mm [3.4289 2.1973 3.0801] att sig deg [0.1295 0.0932 0.0716]
+pair_wide(1,4) False pos sig mm [55.3681 31.827  48.3011] att sig deg [0.3395 1.5325 0.68  ]
+pair_wide(1,4) True pos sig mm [9.8797 6.6421 5.4727] att sig deg [0.2224 0.1977 0.1826]
+pair_narrow(1,2) False pos sig mm [ 37.7195 127.5032  31.35  ] att sig deg [0.2485 0.9903 4.2591]
+pair_narrow(1,2) True pos sig mm [ 3.9414  3.6469 15.7842] att sig deg [0.1959 0.5727 0.1298]
+missing3(no src4) False pos sig mm [ 5.1729 11.8979  7.6594] att sig deg [0.1609 0.2483 0.3767]
+missing3(no src4) True pos sig mm [3.4295 2.3907 3.7057] att sig deg [0.1313 0.1223 0.0841]
+clear_all4 n 3200 median 0.73 rms 1.13 p95 1.64
+low_all4 n 3200 median 0.89 rms 1.4 p95 2.21
+medium_repeat2 n 3200 median 1.62 rms 2.27 p95 4.42
+high_all4 n 3198 median 2.61 rms 3.86 p95 7.5
+medium_pair_wide n 1600 median 1.72 rms 2.41 p95 4.57
+medium_pair_narrow n 1600 median 1.0 rms 1.72 p95 4.35
+
+===== hand_l2.py =====
+=== L2 frame 0
+ src 1 pix, beam seg px [(array([467., 255.]), 203.3)]
+ src 2 pix, beam seg px [(array([302., 252.]), 158.9)]
+ src 3 pix, beam seg px [(array([392., 139.]), 119.5)]
+ src 4 pix, beam seg px [(array([256., 130.]), 85.5)]
+  all4    B1 pos   15.69 mm att  0.361 | B2 pos   13.72 att  0.312 (beam rows 8) ratio att 0.86 | filter-weights ratio att 0.93
+  tri     B1 pos   22.64 mm att  0.558 | B2 pos   20.06 att  0.485 (beam rows 6) ratio att 0.87 | filter-weights ratio att 0.93
+  pair_a  B1 pos  385.94 mm att  9.670 | B2 pos  228.17 att  5.758 (beam rows 4) ratio att 0.60 | filter-weights ratio att 0.75
+  pair_b  B1 pos  798.50 mm att 14.927 | B2 pos  108.86 att  2.051 (beam rows 4) ratio att 0.14 | filter-weights ratio att 0.20
+=== L2 frame 200
+ src 1 pix, beam seg px [(array([474., 275.]), 395.7)]
+ src 2 pix, beam seg px [(array([241., 279.]), 234.1)]
+ src 3 pix, beam seg px [(array([362., 123.]), 157.3)]
+ src 4 pix, beam seg px [(array([179., 103.]), 192.9)]
+  all4    B1 pos    8.13 mm att  0.255 | B2 pos    7.61 att  0.238 (beam rows 8) ratio att 0.93 | filter-weights ratio att 0.97
+  tri     B1 pos   14.97 mm att  0.498 | B2 pos   13.82 att  0.456 (beam rows 6) ratio att 0.91 | filter-weights ratio att 0.96
+  pair_a  B1 pos  129.20 mm att  4.346 | B2 pos   98.05 att  3.328 (beam rows 4) ratio att 0.77 | filter-weights ratio att 0.90
+  pair_b  B1 pos  373.15 mm att  8.755 | B2 pos   78.76 att  1.870 (beam rows 4) ratio att 0.21 | filter-weights ratio att 0.31
+
+===== hand_assoc.py =====
+===== medium_repeat2 frame 0 blobs near each true core (left camera)
+src 1 gate radius (isotropic equiv) px 37.4 sigma_pred px (sqrt eig) [12.2 12.5] blobs within 60 px (du,dv,peak): [(np.float64(0.1), np.float64(1.1), 197.0), (np.float64(4.9), np.float64(12.1), 50.0), (np.float64(7.2), np.float64(18.0), 46.0)]
+   src 1 P(wrong choice) R0 0.287  R1 0.003  (gated draws 19858/20000)
+src 2 gate radius (isotropic equiv) px 34.8 sigma_pred px (sqrt eig) [11.1 11.8] blobs within 60 px (du,dv,peak): [(np.float64(-0.8), np.float64(0.6), 148.0)]
+   src 2 P(wrong choice) R0 0.000  R1 0.000  (gated draws 19814/20000)
+src 3 gate radius (isotropic equiv) px 23.7 sigma_pred px (sqrt eig) [7.8 7.8] blobs within 60 px (du,dv,peak): [(np.float64(-1.7), np.float64(0.3), 161.0)]
+   src 3 P(wrong choice) R0 0.000  R1 0.000  (gated draws 19781/20000)
+src 4 gate radius (isotropic equiv) px 28.9 sigma_pred px (sqrt eig) [9.4 9.7] blobs within 60 px (du,dv,peak): [(np.float64(1.3), np.float64(-2.4), 113.0)]
+   src 4 P(wrong choice) R0 0.000  R1 0.000  (gated draws 19794/20000)
+medium_repeat2 overall (src x cam) P(wrong) R0 0.109 R1 0.043
+===== high_all4 frame 0 blobs near each true core (left camera)
+src 1 gate radius (isotropic equiv) px 37.4 sigma_pred px (sqrt eig) [12.2 12.5] blobs within 60 px (du,dv,peak): [(np.float64(0.1), np.float64(1.3), 190.0), (np.float64(4.9), np.float64(12.1), 101.0), (np.float64(7.2), np.float64(18.0), 94.0)]
+   src 1 P(wrong choice) R0 0.284  R1 0.284  (gated draws 19848/20000)
+src 2 gate radius (isotropic equiv) px 34.8 sigma_pred px (sqrt eig) [11.1 11.8] blobs within 60 px (du,dv,peak): [(np.float64(0.5), np.float64(7.8), 155.0), (np.float64(-0.6), np.float64(2.0), 152.0)]
+   src 2 P(wrong choice) R0 0.337  R1 0.337  (gated draws 19829/20000)
+src 3 gate radius (isotropic equiv) px 23.7 sigma_pred px (sqrt eig) [7.8 7.8] blobs within 60 px (du,dv,peak): [(np.float64(-2.2), np.float64(0.8), 169.0)]
+   src 3 P(wrong choice) R0 0.000  R1 0.000  (gated draws 19770/20000)
+src 4 gate radius (isotropic equiv) px 28.9 sigma_pred px (sqrt eig) [9.4 9.7] blobs within 60 px (du,dv,peak): [(np.float64(3.7), np.float64(-3.9), 151.0)]
+   src 4 P(wrong choice) R0 0.000  R1 0.000  (gated draws 19668/20000)
+high_all4 overall (src x cam) P(wrong) R0 0.146 R1 0.146
+--- steady state gate radius: sqrt(9.21*(sigma_px^2 + sigma_pred^2)), sigma_pred ~ 0.3 px (single-epoch pixel sigma after convergence)
+sigma_px 1.0 gate radius px 3.17
+sigma_px 2.0 gate radius px 6.14
+sigma_px 3.0 gate radius px 9.15
+clear median offset 0.73 Rayleigh sigma_axis 0.62 sigma_px 1.0 P(offset > gate) = 0.0000
+clear median offset 0.73 Rayleigh sigma_axis 0.62 sigma_px 3.0 P(offset > gate) = 0.0000
+low median offset 0.89 Rayleigh sigma_axis 0.76 sigma_px 1.0 P(offset > gate) = 0.0002
+low median offset 0.89 Rayleigh sigma_axis 0.76 sigma_px 3.0 P(offset > gate) = 0.0000
+medium median offset 1.62 Rayleigh sigma_axis 1.38 sigma_px 1.0 P(offset > gate) = 0.0706
+medium median offset 1.62 Rayleigh sigma_axis 1.38 sigma_px 3.0 P(offset > gate) = 0.0000
+high median offset 2.61 Rayleigh sigma_axis 2.22 sigma_px 1.0 P(offset > gate) = 0.3601
+high median offset 2.61 Rayleigh sigma_axis 2.22 sigma_px 3.0 P(offset > gate) = 0.0002
+
+===== hand_b0.py =====
+series 1440000 blocks 720
+gyro std rad/s 0.007313996895572007 deg/s 0.4190611534880623 acc std 0.0363311028478516
+20 s block mean |accel| median 0.024522447867946346 p90 0.03773023127513401
+20 s block mean |gyro| median rad/s 0.0004339929589476654 deg/s 0.024865964886095625
+|mean(5..20s) - mean(0..5s)| accel median 0.0022790700381323005 p90 0.0055624023488253195
+same, gyro median rad/s 0.00029428174966266536 deg/s 0.016861102243396164
+B0 position RMSE model (accel only, ZUPT estimates pseudo-bias): median 0.316326252226629 p25 0.22788493220453765 p75 0.40547300098183703
+closed-form factor sqrt(mean((0.5 tau^2)^2)) for tau 5..15 s = 61.44105067732046  => RMSE =  61.44105067732046 * a_e
+a_e needed for 1.95 m: 0.031737738507128056
+B0 attitude RMSE model: median 1.1720464995091064 p25 0.7936325509104467 p75 1.6542687524332917
+1 deg per axis initial: median 1-axis |e| = 0.6745 deg; 3-axis norm median = 1.538 deg
+legacy accel bias norm 0.026925824035672518 gyro bias norm rad/s 0.00037416573867739413
+legacy white accel -> position std after 15 s per axis 0.0670820393249937 vel 0.007745966692414835
+legacy gyro white -> angle std per axis after 15 s 0.022190559986213994 deg
+legacy gyro bias drift 15 s deg 0.2578310078088704
+
+===== hand_b0b.py =====
+hand model: gyro noise -> tilt -> g*tilt; bias removed from first 5 s = False  RMSE median 2.539  p25 1.458 p75 3.824
+hand model: gyro noise -> tilt -> g*tilt; bias removed from first 5 s = True  RMSE median 1.426  p25 0.933 p75 1.990
+ARW only closed form: sigma_p(tau=15 s) per axis 1.3968546000800777  window RMSE (3D horizontal) 0.9860633908938061
+constant gyro bias 0.0003 rad/s -> window RMSE per axis 0.7649891701234798
+constant gyro bias 0.0004339929589476654 rad/s -> window RMSE per axis 1.10666637834936
+median |block mean gyro| (20 s) 0.0004339929589476654
+median |first-5 s mean gyro| 0.0005469680629513617  median |mean 5-20 s| 0.00045045570561189817
+angle random walk check: std of (sum over 100 samples)*dt = 0.0010044903428262934  vs N*sqrt(1 s) = 0.000731
+
+===== hand_b0c.py =====
+A: yaw0 only median 0.672 deg  p25 0.325 p75 1.146
+B: +gyro drift, roll/pitch reset+bias removed at 5 s median 0.965 deg  p25 0.584 p75 1.515
+C: B but no bias removal median 1.153 deg  p25 0.782 p75 1.624
+median |yaw0| for N(0,1deg): 0.6745
+ARW angle sigma at 20 s per axis deg 0.18730743092566432
+block-mean gyro 20 s median rad/s -> drift deg at 20 s 0.49732736617355455
+
+===== hand_b0d.py =====
+accel-only model, removal fraction f=0.0: median 2.679 m (p25 2.218 p75 3.104)
+accel-only model, removal fraction f=0.5: median 1.330 m (p25 1.061 p75 1.566)
+accel-only model, removal fraction f=0.9: median 0.372 m (p25 0.268 p75 0.502)
+accel-only model, removal fraction f=1.0: median 0.319 m (p25 0.232 p75 0.407)
+const-accel factor 61.44105067732046
+
+===== hand_extra.py =====
+=== 1. beam-angle Jacobian d(psi)/d[dp, dtheta] per source, left camera, frame 0 (deg per mm, deg per deg)
+src 1 psi 67.7 deg seg 157.0 px | dpsi per mm body (x,y,z) [deg/mm]: [ 0.0302 -0.121   0.0496] | dpsi per deg of dtheta (x,y,z) [deg/deg]: [-0.9675 -0.2134  0.0678]
+src 2 psi 79.4 deg seg 56.8 px | dpsi per mm body (x,y,z) [deg/mm]: [-0.0812 -0.2312  0.0434] | dpsi per deg of dtheta (x,y,z) [deg/deg]: [-0.9716  0.3392 -0.0106]
+src 3 psi 153.2 deg seg 6.2 px | dpsi per mm body (x,y,z) [deg/mm]: [ 0.0262 -0.2198 -0.435 ] | dpsi per deg of dtheta (x,y,z) [deg/deg]: [-1.2847 -0.0242 -0.0651]
+src 4 psi -36.6 deg seg 32.5 px | dpsi per mm body (x,y,z) [deg/mm]: [-0.0504  0.1204  0.1622] | dpsi per deg of dtheta (x,y,z) [deg/deg]: [-0.8938 -0.1487 -0.1673]
+=== 2. wrong-association probability, exact Mahalanobis form P = 1 - Phi( 0.5*sqrt(d^T S^-1 d) )
+src 1 S (px^2) = [[154.34068549877438, -3.062100120072693], [-3.062100120072693, 149.4506138211242]] sqrt eig [12.1646 12.4826]
+  d [ 4.9 12.1] Mahalanobis |d|_S = 1.073 -> P = 0.296 ; Euclid approx 0.298
+  d [ 7.2 18. ] Mahalanobis |d|_S = 1.594 -> P = 0.213 ; Euclid approx 0.216
+=== 3. weak mode of point information (position in m, attitude in rad), frame 0, sigma_px 0.5, beam sigma 1 deg
+all4 point-only info eigenvalues (per cm^2/deg^2): [   2.7604    4.3943    7.9942   59.797  1130.2669 1177.3508]
+   weakest mode vector (cm,cm,cm,deg,deg,deg): {'px': np.float64(0.41), 'py': np.float64(0.796), 'pz': np.float64(-0.359), 'ax': np.float64(-0.066), 'ay': np.float64(-0.108), 'az': np.float64(-0.231)}  info along it: points 2.76 -> with beams 14.6 (x5.3)
+   weak-mode sigma: points-only 0.602 (cm|deg units) -> with beams 0.262
+pair_wide(1,4) point-only info eigenvalues (per cm^2/deg^2): [  0.       0.015    3.8229  23.1351 583.2851 608.3118]
+   weakest mode vector (cm,cm,cm,deg,deg,deg): {'px': np.float64(0.156), 'py': np.float64(-0.825), 'pz': np.float64(-0.366), 'ax': np.float64(0.269), 'ay': np.float64(-0.077), 'az': np.float64(0.288)}  info along it: points 4.27e-14 -> with beams 11.6 (x272158190908827.2)
+   weak-mode sigma: points-only 4.84e+06 (cm|deg units) -> with beams 0.293
+pair_narrow(1,2) point-only info eigenvalues (per cm^2/deg^2): [  0.       0.0049   5.588   41.1116 566.4318 651.0092]
+   weakest mode vector (cm,cm,cm,deg,deg,deg): {'px': np.float64(-0.042), 'py': np.float64(-0.212), 'pz': np.float64(-0.912), 'ax': np.float64(0.074), 'ay': np.float64(-0.331), 'az': np.float64(0.074)}  info along it: points 2.07e-14 -> with beams 0.441 (x21261380786831.4)
+   weak-mode sigma: points-only 6.95e+06 (cm|deg units) -> with beams 1.51
+
+===== hand_extra2.py =====
+===== current layout frame 0
+all4               rank(points)=6  smallest eig points 2.76 -> weakest-mode info with beams 14.6 | smallest eig of beams-included 8.34 | weak vec {'px': np.float64(0.41), 'py': np.float64(0.8), 'pz': np.float64(-0.36), 'ax': np.float64(-0.07), 'ay': np.float64(-0.11), 'az': np.float64(-0.23)}
+missing3(1,2,4)    rank(points)=6  smallest eig points 0.541 -> weakest-mode info with beams 13.4 | smallest eig of beams-included 6.09 | weak vec {'px': np.float64(0.25), 'py': np.float64(0.85), 'pz': np.float64(-0.36), 'ax': np.float64(-0.06), 'ay': np.float64(-0.12), 'az': np.float64(-0.27)}
+pair_wide(1,4)     rank(points)=5  smallest eig points 4.27e-14 -> weakest-mode info with beams 11.6 | smallest eig of beams-included 0.659 | weak vec {'px': np.float64(0.16), 'py': np.float64(-0.83), 'pz': np.float64(-0.37), 'ax': np.float64(0.27), 'ay': np.float64(-0.08), 'az': np.float64(0.29)}
+pair_narrow(1,2)   rank(points)=5  smallest eig points 2.07e-14 -> weakest-mode info with beams 0.441 | smallest eig of beams-included 0.345 | weak vec {'px': np.float64(-0.04), 'py': np.float64(-0.21), 'pz': np.float64(-0.91), 'ax': np.float64(0.07), 'ay': np.float64(-0.33), 'az': np.float64(0.07)}
+===== current layout frame 200
+all4               rank(points)=6  smallest eig points 8.78 -> weakest-mode info with beams 19.7 | smallest eig of beams-included 19.3 | weak vec {'px': np.float64(-0.34), 'py': np.float64(-0.81), 'pz': np.float64(0.29), 'ax': np.float64(0.06), 'ay': np.float64(0.15), 'az': np.float64(0.35)}
+missing3(1,2,4)    rank(points)=6  smallest eig points 1.57 -> weakest-mode info with beams 12.8 | smallest eig of beams-included 12.6 | weak vec {'px': np.float64(-0.25), 'py': np.float64(-0.81), 'pz': np.float64(0.32), 'ax': np.float64(0.05), 'ay': np.float64(0.17), 'az': np.float64(0.38)}
+pair_wide(1,4)     rank(points)=5  smallest eig points -1.34e-13 -> weakest-mode info with beams 10.8 | smallest eig of beams-included 0.266 | weak vec {'px': np.float64(0.22), 'py': np.float64(-0.69), 'pz': np.float64(-0.39), 'ax': np.float64(0.39), 'ay': np.float64(-0.05), 'az': np.float64(0.41)}
+pair_narrow(1,2)   rank(points)=5  smallest eig points -5.71e-14 -> weakest-mode info with beams 6.47 | smallest eig of beams-included 3.79 | weak vec {'px': np.float64(-0.07), 'py': np.float64(-0.2), 'pz': np.float64(-0.81), 'ax': np.float64(0.19), 'ay': np.float64(-0.49), 'az': np.float64(0.11)}
+===== layout L2 frame 0
+all4               rank(points)=6  smallest eig points 0.735 -> weakest-mode info with beams 1.04 | smallest eig of beams-included 0.942 | weak vec {'px': np.float64(-0.07), 'py': np.float64(-0.93), 'pz': np.float64(0.28), 'ax': np.float64(0.07), 'ay': np.float64(0.06), 'az': np.float64(0.21)}
+tri(1,2,3)         rank(points)=6  smallest eig points 0.249 -> weakest-mode info with beams 0.36 | smallest eig of beams-included 0.329 | weak vec {'px': np.float64(-0.22), 'py': np.float64(-0.94), 'pz': np.float64(-0.05), 'ax': np.float64(0.09), 'ay': np.float64(-0.03), 'az': np.float64(0.22)}
+pair_a(1,2)        rank(points)=4  smallest eig points 4.02e-14 -> weakest-mode info with beams 0.199 | smallest eig of beams-included 0.00182 | weak vec {'px': np.float64(0.16), 'py': np.float64(-0.01), 'pz': np.float64(0.95), 'ax': np.float64(0.02), 'ay': np.float64(0.26), 'az': np.float64(0.0)}
+pair_b(3,4)        rank(points)=4  smallest eig points -1.05e-13 -> weakest-mode info with beams 0.269 | smallest eig of beams-included 0.00846 | weak vec {'px': np.float64(0.2), 'py': np.float64(0.06), 'pz': np.float64(-0.96), 'ax': np.float64(0.02), 'ay': np.float64(-0.19), 'az': np.float64(-0.01)}
+===== layout L2 frame 200
+all4               rank(points)=6  smallest eig points 2.28 -> weakest-mode info with beams 2.76 | smallest eig of beams-included 2.74 | weak vec {'px': np.float64(0.19), 'py': np.float64(0.77), 'pz': np.float64(-0.52), 'ax': np.float64(-0.08), 'ay': np.float64(-0.17), 'az': np.float64(-0.24)}
+tri(1,2,3)         rank(points)=6  smallest eig points 0.473 -> weakest-mode info with beams 0.579 | smallest eig of beams-included 0.565 | weak vec {'px': np.float64(0.33), 'py': np.float64(0.89), 'pz': np.float64(-0.04), 'ax': np.float64(-0.12), 'ay': np.float64(0.0), 'az': np.float64(-0.29)}
+pair_a(1,2)        rank(points)=5  smallest eig points 9.04e-15 -> weakest-mode info with beams 0.349 | smallest eig of beams-included 0.0096 | weak vec {'px': np.float64(0.22), 'py': np.float64(-0.02), 'pz': np.float64(0.91), 'ax': np.float64(-0.02), 'ay': np.float64(0.36), 'az': np.float64(0.0)}
+pair_b(3,4)        rank(points)=4  smallest eig points 2.92e-14 -> weakest-mode info with beams 0.308 | smallest eig of beams-included 0.0161 | weak vec {'px': np.float64(-0.25), 'py': np.float64(-0.06), 'pz': np.float64(0.93), 'ax': np.float64(-0.06), 'ay': np.float64(0.24), 'az': np.float64(0.01)}
+
+===== hand_riccati.py l2 =====
+T1 pair_a       B1 att 0.443 deg pos 0.0140 m | B2 att 0.385 deg pos 0.0124 m | beam updates 1186 | ratio att 0.87
+T1 pair_b       B1 att 0.509 deg pos 0.0228 m | B2 att 0.329 deg pos 0.0152 m | beam updates 1008 | ratio att 0.65
+T1 tri          B1 att 0.111 deg pos 0.0046 m | B2 att 0.109 deg pos 0.0045 m | beam updates 1783 | ratio att 0.99
+T1 all4         B1 att 0.084 deg pos 0.0037 m | B2 att 0.083 deg pos 0.0036 m | beam updates 2173 | ratio att 0.99
+T2 pair_a       B1 att 0.679 deg pos 0.0284 m | B2 att 0.571 deg pos 0.0241 m | beam updates 839 | ratio att 0.84
+T2 pair_b       B1 att 0.649 deg pos 0.0356 m | B2 att 0.304 deg pos 0.0178 m | beam updates 682 | ratio att 0.47
+T2 tri          B1 att 0.119 deg pos 0.0065 m | B2 att 0.118 deg pos 0.0065 m | beam updates 1221 | ratio att 0.99
+T2 all4         B1 att 0.099 deg pos 0.0054 m | B2 att 0.097 deg pos 0.0053 m | beam updates 1505 | ratio att 0.98
+T3 pair_a       B1 att 0.431 deg pos 0.0181 m | B2 att 0.348 deg pos 0.0149 m | beam updates 926 | ratio att 0.81
+T3 pair_b       B1 att 0.621 deg pos 0.0336 m | B2 att 0.329 deg pos 0.0187 m | beam updates 1049 | ratio att 0.53
+T3 tri          B1 att 0.122 deg pos 0.0065 m | B2 att 0.120 deg pos 0.0064 m | beam updates 1505 | ratio att 0.98
+T3 all4         B1 att 0.100 deg pos 0.0054 m | B2 att 0.098 deg pos 0.0053 m | beam updates 1920 | ratio att 0.98
+T4 pair_a       B1 att 0.386 deg pos 0.0150 m | B2 att 0.332 deg pos 0.0131 m | beam updates 950 | ratio att 0.86
+T4 pair_b       B1 att 0.483 deg pos 0.0247 m | B2 att 0.254 deg pos 0.0140 m | beam updates 1034 | ratio att 0.53
+T4 tri          B1 att 0.116 deg pos 0.0057 m | B2 att 0.115 deg pos 0.0056 m | beam updates 1519 | ratio att 0.99
+T4 all4         B1 att 0.093 deg pos 0.0047 m | B2 att 0.092 deg pos 0.0046 m | beam updates 1970 | ratio att 0.98
+
+===== hand_riccati.py current =====
+T1 pair_wide    B1 att 0.358 deg pos 0.0075 m | B2 att 0.095 deg pos 0.0037 m | beam updates 1543 | ratio att 0.27
+T1 pair_narrow  B1 att 0.327 deg pos 0.0074 m | B2 att 0.112 deg pos 0.0030 m | beam updates 1557 | ratio att 0.34
+T1 missing3     B1 att 0.099 deg pos 0.0029 m | B2 att 0.077 deg pos 0.0024 m | beam updates 2343 | ratio att 0.78
+T1 all4         B1 att 0.073 deg pos 0.0025 m | B2 att 0.067 deg pos 0.0023 m | beam updates 2355 | ratio att 0.92
+T2 pair_wide    B1 att 0.394 deg pos 0.0118 m | B2 att 0.114 deg pos 0.0060 m | beam updates 1571 | ratio att 0.29
+T2 pair_narrow  B1 att 0.459 deg pos 0.0150 m | B2 att 0.155 deg pos 0.0059 m | beam updates 1600 | ratio att 0.34
+T2 missing3     B1 att 0.109 deg pos 0.0047 m | B2 att 0.088 deg pos 0.0041 m | beam updates 2371 | ratio att 0.81
+T2 all4         B1 att 0.082 deg pos 0.0040 m | B2 att 0.077 deg pos 0.0038 m | beam updates 2350 | ratio att 0.93
+T3 pair_wide    B1 att 0.413 deg pos 0.0121 m | B2 att 0.100 deg pos 0.0053 m | beam updates 1600 | ratio att 0.24
+T3 pair_narrow  B1 att 0.325 deg pos 0.0106 m | B2 att 0.130 deg pos 0.0051 m | beam updates 1600 | ratio att 0.40
+T3 missing3     B1 att 0.115 deg pos 0.0047 m | B2 att 0.083 deg pos 0.0038 m | beam updates 2400 | ratio att 0.72
+T3 all4         B1 att 0.085 deg pos 0.0040 m | B2 att 0.073 deg pos 0.0035 m | beam updates 2588 | ratio att 0.87
+T4 pair_wide    B1 att 0.231 deg pos 0.0073 m | B2 att 0.104 deg pos 0.0047 m | beam updates 1592 | ratio att 0.45
+T4 pair_narrow  B1 att 0.296 deg pos 0.0086 m | B2 att 0.133 deg pos 0.0045 m | beam updates 1598 | ratio att 0.45
+T4 missing3     B1 att 0.105 deg pos 0.0039 m | B2 att 0.084 deg pos 0.0033 m | beam updates 2392 | ratio att 0.80
+T4 all4         B1 att 0.080 deg pos 0.0033 m | B2 att 0.074 deg pos 0.0031 m | beam updates 2368 | ratio att 0.93
+
+===== hand_toy.py =====
+=== 2-state toy (lateral y, yaw), u-row of the left camera, sigma_px 1
+H per source (px/m, px/deg): [[213.33, 5.86], [188.24, 6.21], [106.67, 5.59], [145.45, 5.6]]
+first point: S [149.0769471] PH^T [0.53333333 5.85654927] K [0.00357757 0.03928541]
+sources [1] P+ [[0.0005919622384939283, -0.020952219665792304], [-0.020952219665792304, 0.7699230498577233]] sigma (m, deg) [0.02433027 0.87745259] corr -0.981
+sources [1, 2] P+ [[0.00046190345906921434, -0.015123735941998815], [-0.015123735941998818, 0.5087240545358407]] sigma (m, deg) [0.02149194 0.71324894] corr -0.987
+sources [1, 2, 3, 4] P+ [[0.0001549771267826108, -0.00434676887961892], [-0.004346768879618918, 0.12924034335723106]] sigma (m, deg) [0.01244898 0.35950013] corr -0.971
+residual 5.86 px -> [0.02096456 0.23021251]
+=== 1D yaw toy
+H 5.585053606381854 S 32.192823786158954 K 0.1734875338516624 sigma+ 0.17624648478616206 after 8: 0.06317703187422437
+=== process noise growth
+5 sv 0.0080 sp 0.023 theta 0.094 deg tilt->pos 0.089
+10 sv 0.0114 sp 0.066 theta 0.132 deg tilt->pos 0.506
+15 sv 0.0139 sp 0.121 theta 0.162 deg tilt->pos 1.395
+legacy Q tilt->pos 15 s 0.19108818058550994
+P+ (p,v) one step [[0.00250001, 1.0000000000000002e-06], [1.0000000000000002e-06, 0.0001001296]]
+=== fog hand predictions (coefficients 16.4 mm/px, 0.50 deg/px from 8.19 mm / 0.250 deg at 0.5 px)
+clear sigma_det 0.94 hand pos 15.4 mm att 0.47 deg | sim (5.5, 0.222) | sim/hand att 0.47
+low sigma_det 1.11 hand pos 18.2 mm att 0.55 deg | sim (12.1, 0.535) | sim/hand att 0.96
+medium sigma_det 1.68 hand pos 27.5 mm att 0.84 deg | sim (23.2, 0.943) | sim/hand att 1.12
+high sigma_det 2.77 hand pos 45.5 mm att 1.39 deg | sim (68, 2.699) | sim/hand att 1.95
+=== depth formulas
+z=fL/s: L=0.9, s=177.3 -> 1.6243654822335025 sigma_z 0.006460812182741116
+stereo z=1.5: d 16.0 sigma_z 0.06629062499999999
+lateral px->m at z 1.5, 3.0: 0.0046875 0.009375
+=== gate and Rayleigh
+sigma_px 1 gate radius 3.1684223203354698
+sigma_px 2 gate radius 6.137499490835009
+sigma_px 3 gate radius 9.149803276573765
+clear sigma_off 0.62 P(out) sigma_px 1: 0.0000 sigma_px 3: 0.00000
+low sigma_off 0.76 P(out) sigma_px 1: 0.0002 sigma_px 3: 0.00000
+medium sigma_off 1.38 P(out) sigma_px 1: 0.0706 sigma_px 3: 0.00000
+high sigma_off 2.22 P(out) sigma_px 1: 0.3601 sigma_px 3: 0.00020
+exercise 5: 1-Phi(14/24) = 0.27983446359970576

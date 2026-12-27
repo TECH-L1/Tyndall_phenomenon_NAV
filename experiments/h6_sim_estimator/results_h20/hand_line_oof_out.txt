@@ -1,0 +1,111 @@
+=== (1) analytic check: mono, one beam, nominal pose -> expect rank 2, null contains t||d and rot about n
+src1 rank 2  |t||d - proj_null| 8.12e-12  |rot_n - proj_null| 6.50e-11
+src2 rank 2  |t||d - proj_null| 1.88e-10  |rot_n - proj_null| 7.20e-11
+src3 rank 2  |t||d - proj_null| 5.23e-11  |rot_n - proj_null| 3.78e-11
+src4 rank 2  |t||d - proj_null| 7.01e-11  |rot_n - proj_null| 5.47e-11
+=== (2) nominal pose (sources in FOV), stereo, sig 0.5 px
+point only  rank 6 pos mm [4.2504 5.3952 4.4629] att deg [0.1393 0.1333 0.1591]
+line only   rank 6 pos mm [1.0472 0.5178 0.3725] att deg [0.0776 0.0581 0.05  ]
+point+line  rank 6 pos mm [0.9436 0.4445 0.2832] att deg [0.0594 0.0294 0.032 ]
+segments [(0, 'left', np.True_, 181.2), (0, 'right', np.True_, 171.8), (1, 'left', np.True_, 212.8), (1, 'right', np.True_, 210.8), (2, 'left', np.True_, 373.5), (2, 'right', np.True_, 339.7), (3, 'left', np.True_, 188.6), (3, 'right', np.True_, 151.5)]
+=== (3) yaw sweep: camera yawed by psi about world z; sources out of FOV, beam only
+{'psi': -90, 'mono1': (0, None, None), 'stereo1': (0, None, None), 'stereo2': (0, None, None), 'stereo4': (2, None, None), 'mono4': (0, None, None), 'src_in_fov': 0, 'beams_visible': 0}
+{'psi': -85, 'mono1': (0, None, None), 'stereo1': (0, None, None), 'stereo2': (0, None, None), 'stereo4': (0, None, None), 'mono4': (0, None, None), 'src_in_fov': 0, 'beams_visible': 0}
+{'psi': -80, 'mono1': (0, None, None), 'stereo1': (0, None, None), 'stereo2': (0, None, None), 'stereo4': (0, None, None), 'mono4': (0, None, None), 'src_in_fov': 0, 'beams_visible': 0}
+{'psi': -75, 'mono1': (0, None, None), 'stereo1': (0, None, None), 'stereo2': (0, None, None), 'stereo4': (0, None, None), 'mono4': (0, None, None), 'src_in_fov': 0, 'beams_visible': 0}
+{'psi': -70, 'mono1': (0, None, None), 'stereo1': (0, None, None), 'stereo2': (0, None, None), 'stereo4': (0, None, None), 'mono4': (0, None, None), 'src_in_fov': 0, 'beams_visible': 0}
+{'psi': -65, 'mono1': (0, None, None), 'stereo1': (0, None, None), 'stereo2': (2, None, None), 'stereo4': (2, None, None), 'mono4': (2, None, None), 'src_in_fov': 0, 'beams_visible': 1}
+{'psi': -60, 'mono1': (0, None, None), 'stereo1': (0, None, None), 'stereo2': (4, None, None), 'stereo4': (4, None, None), 'mono4': (2, None, None), 'src_in_fov': 1, 'beams_visible': 1}
+{'psi': -55, 'mono1': (0, None, None), 'stereo1': (0, None, None), 'stereo2': (4, None, None), 'stereo4': (4, None, None), 'mono4': (2, None, None), 'src_in_fov': 1, 'beams_visible': 1}
+{'psi': -50, 'mono1': (0, None, None), 'stereo1': (0, None, None), 'stereo2': (4, None, None), 'stereo4': (6, 17.66689291101234, 1.1474766647470664), 'mono4': (4, None, None), 'src_in_fov': 1, 'beams_visible': 2}
+{'psi': -45, 'mono1': (0, None, None), 'stereo1': (0, None, None), 'stereo2': (4, None, None), 'stereo4': (6, 12.646543279838564, 0.7680585845778772), 'mono4': (6, 21.332574263168947, 1.1460484036241037), 'src_in_fov': 2, 'beams_visible': 3}
+{'psi': -40, 'mono1': (0, None, None), 'stereo1': (0, None, None), 'stereo2': (4, None, None), 'stereo4': (6, 9.231169992330921, 0.44134838626796385), 'mono4': (6, 19.802439213747004, 0.8464674930567174), 'src_in_fov': 3, 'beams_visible': 3}
+{'psi': -35, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (6, 6.736982069398525, 0.8548376182359085), 'stereo4': (6, 1.2815701687691137, 0.10142919514773935), 'mono4': (6, 1.8092593226841376, 0.14149575058317707), 'src_in_fov': 3, 'beams_visible': 4}
+{'psi': -30, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (6, 6.826613822274532, 0.8506686600889241), 'stereo4': (6, 1.185734163112801, 0.09084719863867091), 'mono4': (6, 1.6946498782310302, 0.13150160628640686), 'src_in_fov': 4, 'beams_visible': 4}
+{'psi': -25, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (6, 6.9574573334044665, 0.8784178994610151), 'stereo4': (6, 1.1907798243427627, 0.09373820945040022), 'mono4': (6, 1.7187806139736574, 0.13638012606133346), 'src_in_fov': 4, 'beams_visible': 4}
+{'psi': -20, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (6, 7.042228220656684, 0.9000941350557395), 'stereo4': (6, 1.2038283713967426, 0.09746919816958538), 'mono4': (6, 1.7474264177655627, 0.14224090941638218), 'src_in_fov': 4, 'beams_visible': 4}
+{'psi': -15, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (6, 7.092008460619334, 0.9160399246432416), 'stereo4': (6, 1.219138517618934, 0.10122238361961783), 'mono4': (6, 1.7769062804906561, 0.14818301691608057), 'src_in_fov': 4, 'beams_visible': 4}
+{'psi': -10, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (6, 7.091879160077682, 0.925053150224776), 'stereo4': (6, 1.227927836045343, 0.10442763394393086), 'mono4': (6, 1.795932877368302, 0.15356787944694622), 'src_in_fov': 4, 'beams_visible': 4}
+{'psi': -5, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (6, 7.052758462137552, 0.9273902505816815), 'stereo4': (6, 1.2308688993261518, 0.10711704599730217), 'mono4': (6, 1.8065768881040778, 0.1585174048875882), 'src_in_fov': 4, 'beams_visible': 4}
+{'psi': 0, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (6, 6.962831807777721, 0.9225596180042236), 'stereo4': (6, 1.2261304245921527, 0.10902844498905966), 'mono4': (6, 1.8064536798366622, 0.16261145509913716), 'src_in_fov': 4, 'beams_visible': 4}
+{'psi': 5, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (6, 6.8331050604371955, 0.9107629312339509), 'stereo4': (6, 1.2126961404228291, 0.11010945026333979), 'mono4': (6, 1.794146289497855, 0.16581689115466183), 'src_in_fov': 4, 'beams_visible': 4}
+{'psi': 10, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (6, 6.65856671297407, 0.8919153735530061), 'stereo4': (6, 1.191729355358213, 0.11076429678609748), 'mono4': (6, 1.7714820410805887, 0.16874866898961233), 'src_in_fov': 4, 'beams_visible': 4}
+{'psi': 15, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (6, 6.446735644108278, 0.8666860219572111), 'stereo4': (6, 1.164423870617737, 0.11071176782535254), 'mono4': (6, 1.7396508583969936, 0.17095626649921297), 'src_in_fov': 4, 'beams_visible': 4}
+{'psi': 20, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (6, 6.202397581102313, 0.8349479046262502), 'stereo4': (6, 1.1296718980183826, 0.1104369848024939), 'mono4': (6, 1.697226161948975, 0.1732464638659694), 'src_in_fov': 4, 'beams_visible': 4}
+{'psi': 25, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (6, 7.431979926792949, 0.8110677966214349), 'stereo4': (6, 1.1256730059789208, 0.1097336106572687), 'mono4': (6, 2.375727492419496, 0.18715127176403762), 'src_in_fov': 4, 'beams_visible': 4}
+{'psi': 30, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (4, None, None), 'stereo4': (6, 4.072913614521304, 0.1387218800651362), 'mono4': (6, 38.992061187862234, 0.8216482636866399), 'src_in_fov': 3, 'beams_visible': 3}
+{'psi': 35, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (4, None, None), 'stereo4': (6, 4.205440479643662, 0.1385339852505456), 'mono4': (6, 37.58476476870092, 0.8020670348524596), 'src_in_fov': 3, 'beams_visible': 3}
+{'psi': 40, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (4, None, None), 'stereo4': (6, 4.528148913626471, 0.14244326007463207), 'mono4': (6, 36.85175764396303, 0.8614742736664055), 'src_in_fov': 3, 'beams_visible': 3}
+{'psi': 45, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (4, None, None), 'stereo4': (6, 5.476082731026377, 0.18858361336054627), 'mono4': (6, 40.72736202181389, 1.3049645089869792), 'src_in_fov': 2, 'beams_visible': 3}
+{'psi': 50, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (4, None, None), 'stereo4': (6, 41.91940219741292, 2.2035237262061163), 'mono4': (4, None, None), 'src_in_fov': 1, 'beams_visible': 2}
+{'psi': 55, 'mono1': (2, None, None), 'stereo1': (4, None, None), 'stereo2': (4, None, None), 'stereo4': (6, 61.655687373290434, 3.2819471954061106), 'mono4': (4, None, None), 'src_in_fov': 1, 'beams_visible': 2}
+{'psi': 60, 'mono1': (0, None, None), 'stereo1': (0, None, None), 'stereo2': (0, None, None), 'stereo4': (4, None, None), 'mono4': (2, None, None), 'src_in_fov': 0, 'beams_visible': 1}
+{'psi': 65, 'mono1': (0, None, None), 'stereo1': (0, None, None), 'stereo2': (0, None, None), 'stereo4': (4, None, None), 'mono4': (2, None, None), 'src_in_fov': 0, 'beams_visible': 1}
+{'psi': 70, 'mono1': (0, None, None), 'stereo1': (0, None, None), 'stereo2': (0, None, None), 'stereo4': (4, None, None), 'mono4': (2, None, None), 'src_in_fov': 0, 'beams_visible': 1}
+{'psi': 75, 'mono1': (0, None, None), 'stereo1': (0, None, None), 'stereo2': (0, None, None), 'stereo4': (4, None, None), 'mono4': (2, None, None), 'src_in_fov': 0, 'beams_visible': 1}
+{'psi': 80, 'mono1': (0, None, None), 'stereo1': (0, None, None), 'stereo2': (0, None, None), 'stereo4': (4, None, None), 'mono4': (2, None, None), 'src_in_fov': 0, 'beams_visible': 1}
+{'psi': 85, 'mono1': (0, None, None), 'stereo1': (0, None, None), 'stereo2': (0, None, None), 'stereo4': (4, None, None), 'mono4': (2, None, None), 'src_in_fov': 0, 'beams_visible': 1}
+{'psi': 90, 'mono1': (0, None, None), 'stereo1': (0, None, None), 'stereo2': (0, None, None), 'stereo4': (4, None, None), 'mono4': (2, None, None), 'src_in_fov': 0, 'beams_visible': 1}
+=== (4) representative out-of-FOV pose: pick |psi| with 0 sources in FOV and most beams visible
+chosen 60
+mono1 sig 0.5 rank 0 sv None pos mm None att deg None
+mono1 sig 1.0 rank 0 sv None pos mm None att deg None
+stereo1 sig 0.5 rank 0 sv None pos mm None att deg None
+stereo1 sig 1.0 rank 0 sv None pos mm None att deg None
+stereo4 sig 0.5 rank 4 sv [92648723.2948  1875676.7465   270311.212      5944.6575        0.            0.    ] pos mm None att deg None
+   null basis [dp(3), dth(3)]: [[ 0.9511 -0.0919  0.0549  0.1236 -0.2605  0.029 ]
+ [-0.2811 -0.0262 -0.1629  0.4032 -0.8498  0.0947]]
+stereo4 sig 1.0 rank 4 sv [23162180.8237   468919.1866    67577.803      1486.1644        0.            0.    ] pos mm None att deg None
+   null basis [dp(3), dth(3)]: [[ 0.9511 -0.0919  0.0549  0.1236 -0.2605  0.029 ]
+ [-0.2811 -0.0262 -0.1629  0.4032 -0.8498  0.0947]]
+mono4 sig 0.5 rank 2 sv [57754113.964    906430.8473        0.            0.            0.            0.    ] pos mm None att deg None
+   null basis [dp(3), dth(3)]: [[ 0.2569 -0.4139  0.3329 -0.2969  0.7497  0.0412]
+ [ 0.6765 -0.237   0.0738  0.3633 -0.2801  0.52  ]
+ [-0.0176 -0.6686  0.2408 -0.0537 -0.4622 -0.5275]
+ [ 0.6875  0.405  -0.114  -0.2425 -0.0277 -0.5392]]
+mono4 sig 1.0 rank 2 sv [14438528.491    226607.7118        0.            0.            0.            0.    ] pos mm None att deg None
+   null basis [dp(3), dth(3)]: [[ 0.2569 -0.4139  0.3329 -0.2969  0.7497  0.0412]
+ [ 0.6765 -0.237   0.0738  0.3633 -0.2801  0.52  ]
+ [-0.0176 -0.6686  0.2408 -0.0537 -0.4622 -0.5275]
+ [ 0.6875  0.405  -0.114  -0.2425 -0.0277 -0.5392]]
+segments [(0, 'left', np.False_, None), (0, 'right', np.False_, None), (1, 'left', np.False_, None), (1, 'right', np.False_, None), (2, 'left', np.False_, 651.3), (2, 'right', np.False_, 654.3), (3, 'left', np.False_, None), (3, 'right', np.False_, None)]
+=== (5) pose grid along trajectory (frames x yaw x pitch), existing layout, line-only stereo sig 0.5 px
+out-of-FOV poses: (beams visible, rank) -> count {(0, 0): 61, (1, 2): 14, (1, 4): 211, (2, 5): 2, (2, 6): 45, (3, 6): 21}
+full-rank out-of-FOV: n 66 pos mm median/p95/max 5.78 95.8 283.9 att deg median/p95/max 0.759 8.41 23.19
+best full-rank out-of-FOV pose (pos mm, att deg, frame, yaw, pitch): (1.906485339638631, 0.22738974483473084, 399, 20, 40)
+=== (6) line noise sensitivity at nominal pose (point fixed 0.5 px); line-only and point+line, stereo
+sig_line 0.5 line       pos mm    1.23 att deg 0.109
+sig_line 0.5 point+line pos mm    1.08 att deg 0.074
+sig_line 0.5 point      pos mm    8.19 att deg 0.250
+sig_line 2.0 line       pos mm    4.90 att deg 0.436
+sig_line 2.0 point+line pos mm    3.08 att deg 0.136
+sig_line 2.0 point      pos mm    8.19 att deg 0.250
+sig_line 5.0 line       pos mm   12.26 att deg 1.090
+sig_line 5.0 point+line pos mm    4.81 att deg 0.170
+sig_line 5.0 point      pos mm    8.19 att deg 0.250
+  (angle-only model, sig 1 deg, for reference)
+point+angle(1deg) pos mm    4.45 att deg 0.158
+=== (7) designed crossing layout: sources outside FOV by construction, beams cross the view
+mono wall_L     sig 0.5 rank 2 pos mm None att deg None
+mono wall_L     sig 2.0 rank 2 pos mm None att deg None
+stereo wall_L   sig 0.5 rank 4 pos mm None att deg None
+stereo wall_L   sig 2.0 rank 4 pos mm None att deg None
+mono 2 walls    sig 0.5 rank 4 pos mm None att deg None
+mono 2 walls    sig 2.0 rank 4 pos mm None att deg None
+stereo 2 walls  sig 0.5 rank 6 pos mm [938.1778 366.4043 503.1391] att deg [ 2.2984 14.2879 33.1463]
+stereo 2 walls  sig 2.0 rank 6 pos mm [3752.7113 1465.6174 2012.5562] att deg [  9.1935  57.1517 132.5852]
+mono 3          sig 0.5 rank 6 pos mm [1208.391    51.9154   15.6275] att deg [0.2285 0.8456 0.3873]
+mono 3          sig 2.0 rank 6 pos mm [4833.5642  207.6616   62.5099] att deg [0.9142 3.3825 1.5491]
+stereo 3        sig 0.5 rank 6 pos mm [107.2836   8.0069   9.2125] att deg [0.0674 0.2586 0.1901]
+stereo 3        sig 2.0 rank 6 pos mm [429.1343  32.0276  36.8498] att deg [0.2695 1.0344 0.7603]
+segments [(0, 'left', np.False_, 413.1), (0, 'right', np.False_, 404.5), (1, 'left', np.False_, 484.5), (1, 'right', np.False_, 498.5), (2, 'left', np.False_, 341.3), (2, 'right', np.False_, 342.4)]
+=== (8) plane-normal design rule: position part of info lies in span of n_k = (p_k - c) x d_k
+wall_L unit normal (world) [ 0.0389  0.1129 -0.9928]
+wall_R unit normal (world) [-0.0263  0.0447  0.9987]
+ceil unit normal (world) [ 0.041   0.9842 -0.1722]
+side_vertical unit normal [-0.6432  0.7657  0.    ]
+mono 3 (2 walls+vertical)    sig 0.5 rank 6 pos mm [52.6339 83.583   8.4373] att deg [0.1342 0.2226 1.9431]
+mono 3 (2 walls+vertical)    sig 2.0 rank 6 pos mm [210.5356 334.3322  33.749 ] att deg [0.5368 0.8902 7.7726]
+stereo 3 (2 walls+vertical)  sig 0.5 rank 6 pos mm [38.5373 60.5094  5.8263] att deg [0.0933 0.1507 1.4288]
+stereo 3 (2 walls+vertical)  sig 2.0 rank 6 pos mm [154.1493 242.0374  23.3051] att deg [0.373  0.6028 5.715 ]
+segments [(0, 'left', np.False_, 413.1), (0, 'right', np.False_, 404.5), (1, 'left', np.False_, 484.5), (1, 'right', np.False_, 498.5), (2, 'left', np.False_, 399.9), (2, 'right', np.False_, 399.9)]

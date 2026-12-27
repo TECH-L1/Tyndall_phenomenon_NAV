@@ -90,3 +90,12 @@ without relying on the folder name or memory alone.
    tracked — see `README.md`). Keep them on the NUC / external storage, and
    reference the run ID (not a raw path, which won't resolve on other
    machines) in the matching `research-log.md` entry.
+4. **Notion mirror — local first, always.** `research-log.md` is canonical;
+   the Notion dashboard's "실험 진행 현황" subpage
+   (https://app.notion.com/p/3ea42e9f7cb281969caae61934c695de) is a mirror of
+   it, same as `AGENTS.md`'s local-is-canonical rule for `_STATUS.md`. Do not
+   write a new run's results into that Notion page directly from the Ubuntu
+   side. The sequence is: write the `research-log.md` entry here → `git push`
+   → (on the machine holding the BRAIN vault) `git pull`, then copy the same
+   entry into that Notion subpage. Writing Notion first and backfilling local
+   later is backwards and will drift.
