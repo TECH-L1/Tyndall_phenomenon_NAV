@@ -6,8 +6,11 @@ This repository studies whether surveyed light sources revealed by scattering ca
 landmarks for a stereo camera with an IMU. Two observation types are considered: point sources, which
 give a per-frame pose by P3P/PnP when three or more are visible (the primary claim), and beam axes,
 which give line constraints when fewer sources are visible (the fallback). The repository holds the
-design notes, protocols fixed before each run, and synthetic validation code for hypotheses H1–H5.
+design notes, protocols fixed before each run, synthetic validation code for hypotheses H1–H5, and a
+simulation study (H6–H19) that runs both observation types in one filter on Unreal-rendered stereo images.
 No real-data pose result exists yet.
+
+Simulation videos: [`media/sim/`](media/sim/README.md).
 
 ## Purpose
 
@@ -27,10 +30,22 @@ The track has been **on hold since 2026-10-18**.
 | H2 / H2.1 — beam centerline front end | Supported in synthetic data (0.0119° vs. 49.2° for Hough at 16 DN) |
 | H3 — beam-line pose update | Supported in synthetic data (two beams: 0.674 m / 9.99° → 0.415 m / 3.06°) |
 | H5 — point-source P3P/PnP pose | Supported in synthetic data (four sources: 0.011 m / 0.36°; three sources can flip to a mirror pose; two give no solution) |
+| H6–H19 — points and beam direction in one ESKF, rendered images | Supported in simulation in clear to medium fog; the default setting fails in high fog (see below) |
 | H4 — real point-source PnP capture | Not started: blocked at Gate 0 (OAK-D re-calibration and rectification check) |
 
+Main simulation numbers, with measured ADIS16448 IMU noise (medians over 30 seeds):
+
+- IMU only: 1.9–2.0 m and 0.92–0.94°.
+- Four point sources, clear to medium fog: 0.002–0.023 m, with the source map assumed exact.
+- Two sources in medium fog: adding the beam direction lowers the attitude error by a factor of 1.9–6.6.
+- High fog: 4–14 of 30 runs diverge in 6 of 8 combinations.
+- A 2 px shift of the detected source centre reverses the beam benefit.
+
+Full report with limits: `experiments/h6_sim_estimator/실험보고서_점빔관측_종합.md` (Korean).
+
 Details: `findings.md` (English summary), `_STATUS.md` (status, Korean), `research-log.md` (dated log,
-Korean). This repository covers work up to 2026-10-02 (`research-log.md` #1–#13); later work is not included.
+Korean). The log in this repository stops at #13 (2026-10-02). Documents from H6 on cite later entries
+(#14 and up) that are not included here.
 
 ## Repository layout
 
@@ -40,7 +55,7 @@ Korean). This repository covers work up to 2026-10-02 (`research-log.md` #1–#1
 | `_STATUS.md` | Track status, next action and blocker (Korean; the front matter is read by the author's note tooling) |
 | `research-log.md` | Dated, append-only decision and result log (Korean) |
 | `research-state.yaml` | Project state as of 2026-08-28; its hypothesis IDs (H1–H4) predate the experiment folder numbering below |
-| `beam_line_constraint_model.md` | Beam-line measurement model, observability and validation plan (Korean) |
+| `beam_line_constraint_model.md` | Beam-line measurement model, observability and validation plan (Korean; English version in `beam_line_constraint_model_en.md`) |
 | `config/*.template.yaml` | Source and beam map templates; copy to the non-`.template` name after surveying |
 | `experiments/h1_beam_line_feasibility/` | H1: audit of the existing haze recording and a controlled beam-capture protocol |
 | `experiments/h2_projection_centroid_synthetic/` | H2: synthetic projection-distribution centerline extraction (raw initializer) |
@@ -48,6 +63,11 @@ Korean). This repository covers work up to 2026-10-02 (`research-log.md` #1–#1
 | `experiments/h3_pose_update_synthetic/` | H3: synthetic stereo beam-line pose update |
 | `experiments/h4_point_source_pnp_feasibility/` | H4: real point-source PnP protocol, capture plan and data-logging convention (not yet run) |
 | `experiments/h5_point_source_pose_synthetic/` | H5: synthetic P3P/PnP pose with 4/3/2 sources |
+| `experiments/h6_sim_estimator/` | H6–H19: point and beam ESKF study on Unreal renders (protocols, pipeline, recorded results; Korean) |
+| `media/sim/` | Rendered simulation videos (H.264, playable on GitHub) |
+| `unreal_sim_setup.md` | Notes on the Unreal scene, source layouts and trajectories (Korean) |
+| `paper/` | PLANS 2027 abstract draft, follow-up plan and earlier versions (Korean) |
+| `구매/` | Parts list and KiCad LED driver board for the H4 capture |
 | `src/` | Shared code: beam-line extraction, line geometry, Gate 0 check, rosbag sample extraction |
 | `literature/survey.md` | Focused literature survey and novelty boundary |
 | `to_human/progress-001.html` | Progress snapshot from 2026-08-28, before the switch to point sources as the primary claim |
@@ -55,7 +75,8 @@ Korean). This repository covers work up to 2026-10-02 (`research-log.md` #1–#1
 | `CONTRIBUTING.md`, `.github/`, `.pre-commit-config.yaml` | Branch and commit rules, PR template, lint CI, pre-commit hooks |
 
 Each `experiments/*/` folder has a `protocol.md` written before the run and an `analysis.md` written after it.
-Run outputs go to `experiments/*/results/`, which is not tracked.
+Run outputs go to `experiments/*/results/`, which is not tracked. H6 keeps one protocol per stage and stores
+most recorded outputs in tracked `results_*/` folders.
 
 ## Reproducing the synthetic results
 
@@ -88,6 +109,9 @@ Matplotlib 3.11, OpenCV 4.14). Keep OpenCV below 5: with OpenCV 5.1 the H2 scrip
 in `src/beam_line.py` (`hough_longest_line`), because `cv2.HoughLinesP` returns a different array shape.
 `experiments/h3_pose_update_synthetic/code/make_rerun_recording.py` also needs `rerun-sdk` and was not
 re-checked.
+
+The H6–H19 runs cannot be repeated from this repository alone: the pipeline reads rendered images and scripts
+from a local Unreal project (`C:/2_sim_for_Tyndall`) that is not included.
 
 ## Real-data capture (OAK-D)
 

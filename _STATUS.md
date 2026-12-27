@@ -6,17 +6,18 @@ next_action: "보류 중(2026-10-18부터, 재개 시점 미정). 재개하면 O
 blocker: "tae1_0.db3의 stereo rectification이 검증 실패 상태(수직 ~25px, 수평 스케일 ~2.7% 오차, research-log.md #7) — 새 캘리브레이션 없이는 disparity 기반 주장 불가"
 deliverable: 실험
 notion_page_id: "3e842e9f-7cb2-8068-b933-cea7b9b2f025"
-confidential: true
-public_note: "로컬 데이터에서 후보 관측치의 실현가능성을 확인한다 (세부는 논문화 전까지 비공개)"
+confidential: false
+public_note: "산란으로 드러난 광원과 빔을 항법 관측으로 쓸 수 있는지 합성·시뮬레이션으로 확인한다"
 ---
 
 ## 한 줄
 
-**2026-10-18부터 보류.** 합성 검증(H1~H5)까지 마쳤고, 실물 검증은 Gate 0(OAK-D 재캘리브레이션과
-rectification 검증)에서 멈춰 있다. 이 레포는 H1~H5(2026-08-26~10-02, `research-log.md` #1~#13)까지를
-담는다. 이후 작업은 이 레포에 포함하지 않는다.
+**2026-10-18부터 보류.** 합성 검증(H1~H5)과 Unreal 시뮬레이션(H6~H19)까지 마쳤고, 실물 검증은 Gate 0(OAK-D 재캘리브레이션과
+rectification 검증)에서 멈춰 있다. 이 레포는 H1~H19, 시뮬레이션 영상(`media/sim/`),
+초록 초안(`paper/`)을 담는다. `research-log.md`는 #13(2026-10-02)까지만 있으며, 이후 문서가 인용하는 #14부터의
+기록은 포함하지 않는다.
 
-## 현재 상태 (2026-12-17 기준)
+## 현재 상태 (2026-12-27 기준)
 
 | 항목 | 상태 | 근거 |
 |---|---|---|
@@ -24,6 +25,7 @@ rectification 검증)에서 멈춰 있다. 이 레포는 H1~H5(2026-08-26~10-02,
 | 빔 중심선 front end(H2, H2.1) | 합성에서 지지 | `experiments/h2*/analysis.md` |
 | 빔 라인 자세 갱신(H3) | 합성에서 지지 | `experiments/h3_pose_update_synthetic/analysis.md` |
 | 점광원 P3P/PnP 자세(H5) | 합성에서 지지 (4광원 0.011 m/0.36°, 3광원 거울해 위험, 2광원 해 없음) | `experiments/h5_point_source_pose_synthetic/analysis.md` |
+| 점·빔 방향 ESKF(H6~H19) | 시뮬레이션에서 맑음~중간 안개는 지지, 높은 안개는 기본 설정에서 실패 | `experiments/h6_sim_estimator/실험보고서_점빔관측_종합.md` |
 | 실물 점광원 PnP(h4) | 미착수 — Gate 0 미통과 | `experiments/h4_point_source_pnp_feasibility/protocol.md` |
 
 ## 데이터
