@@ -111,4 +111,11 @@ update `_STATUS.md`'s `next_action`/`blocker`.
 | `experiments/h2*/`, `h3*/` | synthetic centerline extraction and pose-fusion validation |
 | `experiments/h4_point_source_pnp_feasibility/` | primary claim: point-source PnP, protocol + capture plan + data logging convention |
 | `experiments/h5_point_source_pose_synthetic/` | synthetic P3P/PnP pose validation (4/3/2-source occlusion sweep) run before `h4`'s real capture |
+| `experiments/h6_sim_estimator/` | simulated point/beam estimator comparison: protocols, pipeline, results |
+| `media/sim/` | rendered simulation videos (H.264, playable on GitHub) |
 | `src/` | shared processing/diagnostic scripts |
+| `experiments/h6_sim_estimator/` | Unreal-render ESKF study H6–H19 (points, beams, association rules, noise basis, hand-derivation checks); entry points `analysis.md`, `실험보고서_점빔관측_종합.md`, `pipeline/verify_abstract.py` |
+| `paper/` | PLANS 2027 abstract (`PLANS_초록_최종_산란매질_빔관측.md`), paste-ready text, post-submission plan, backups in `_archive/` (see its `README.md`) |
+| `unreal_sim_setup.md` | Unreal scene, layouts L1/L2, trajectories T1–T6, simulator repo pointers |
+| `literature/` | reference PDFs and notes |
+| `to_human/` | notes addressed to the user |

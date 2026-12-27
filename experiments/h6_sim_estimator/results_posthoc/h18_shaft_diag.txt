@@ -1,0 +1,4 @@
+H18 shaft-detection outcome at the true source position (descriptive, not pre-registered): T1, L2_medium_all4, left camera, every 8th frame (50 frames x 4 sources)
+total: low anisotropy (<4) 57, ok 139, too few bright pixels (<40) 4
+src_01: low anisotropy 27, ok 22, too few 1 | src_02: ok 47, too few 2, low anisotropy 1 | src_03: low anisotropy 18, ok 32 | src_04: low anisotropy 11, ok 38, too few 1
+When a direction was delivered the angle error median was 0.2-0.7 deg (analyze_h18.py H18-0). Oracle used for evaluation only.
