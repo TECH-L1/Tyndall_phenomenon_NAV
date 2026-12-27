@@ -70,3 +70,13 @@ Can surveyed active light sources, made visible by scattering in haze, give ster
 ## Optimization Trajectory
 
 `run_001`: H1 bag audit; no valid beam candidate. `run_002`: raw H2 front end exposed a noise-selection failure. `run_003`: scale-matched H2.1 restored accurate synthetic centerlines. `run_004`: two-beam MAP fusion reduced synthetic position/attitude error. `run_005`: post-hoc source disparity check, later withdrawn. `run_006`: static-feature affine check found the rectification defect and introduced Gate 0. `run_007`: H5 synthetic point-source P3P/PnP against an IMU-only prior. The trajectory is a feasibility progression, not a real-trajectory benchmark.
+
+## Simulation Study H6–H19 (2026-10, Unreal render + ESKF; details in `experiments/h6_sim_estimator/`)
+
+- **Point sources:** position error 0.005–0.022 m in clear to medium fog against 0.437 m for IMU only; attitude gain is limited in fog because the detected centre offset grows (RMS 0.8 to 5.5 px).
+- **Beam direction:** with two sources in medium fog the beam roll observation improves attitude 2.4–2.6 times; clear and low fog give B2 = B1 because the shaft is not detected.
+- **Association rule R1** (50 % peak) removes the medium-fog divergence; it fails in high fog (decoy 53 %).
+- **Noise basis:** conclusions refer to the measured IMU noise, not the legacy assumption (`results_posthoc/b0_noise_ablation.md`). The IMU-only error is dominated by gyro noise coupled through gravity, not by accelerometer bias (corrected 2026-10-14, `research-log.md` #47).
+- **Hand-derivation checks** (`pipeline/hand_check/`, output `results_posthoc/hand_derivation_check.txt`) reproduce the B0 gyro term (1.43 vs 1.46 m), attitude (0.965 vs 0.927 deg) and the wrong-association probability (0.296 vs MC 0.287). Two point sources give rank 5; the unobserved mode is camera rotation about the line through the two sources, which the IMU holds and the beams fill.
+- **Lesson:** a single-epoch information model does not explain the L2 two-source gains; the covariance recursion along the trajectory (`hand_riccati.py`) does.
+- **Abstract status:** `paper/PLANS_초록_최종_산란매질_빔관측.md` (16차), 41/41 numbers checked by `pipeline/verify_abstract.py`.
