@@ -10,7 +10,22 @@ design notes, protocols fixed before each run, synthetic validation code for hyp
 simulation study (H6–H19) that runs both observation types in one filter on Unreal-rendered stereo images.
 No real-data pose result exists yet.
 
-Simulation videos: [`media/sim/`](media/sim/README.md).
+<p align="center">
+  <a href="media/sim/fog_compare_T4_gain6.mp4"><img src="media/sim/preview_fog_compare_T4.webp" width="800" alt="Four rendered views of the same camera motion in clear, low, medium and high fog; the light beams appear as the fog gets denser"></a>
+  <br>
+  <em>Same camera motion in four fog densities. The beams become visible only when there is fog to scatter the light.
+  Unreal render, 6x display gain, 2x speed.</em>
+</p>
+
+<p align="center">
+  <a href="media/sim/T4_medium_2_close_sources_real_imu_noise_seed200_estimators_vs_truth.mp4"><img src="media/sim/preview_estimators_vs_truth_T4.webp" width="800" alt="Left: rendered camera view with two light sources in medium fog. Right: estimated paths against ground truth, and position error over time for three estimators"></a>
+  <br>
+  <em>Two light sources in medium fog, measured IMU noise, one example run (seed 200), 2x speed.
+  Median position error over 30 seeds for this case: IMU only 2.0 m, with source points 0.052 m, with points and
+  beam direction 0.011 m.</em>
+</p>
+
+Click a clip for the full-length video. All simulation videos: [`media/sim/`](media/sim/README.md).
 
 ## Purpose
 
@@ -64,7 +79,7 @@ Korean). The log in this repository stops at #13 (2026-10-02). Documents from H6
 | `experiments/h4_point_source_pnp_feasibility/` | H4: real point-source PnP protocol, capture plan and data-logging convention (not yet run) |
 | `experiments/h5_point_source_pose_synthetic/` | H5: synthetic P3P/PnP pose with 4/3/2 sources |
 | `experiments/h6_sim_estimator/` | H6–H19: point and beam ESKF study on Unreal renders (protocols, pipeline, recorded results; Korean) |
-| `media/sim/` | Rendered simulation videos (H.264, playable on GitHub) |
+| `media/sim/` | Rendered simulation videos (H.264, playable on GitHub) and the two README previews (animated WebP) |
 | `unreal_sim_setup.md` | Notes on the Unreal scene, source layouts and trajectories (Korean) |
 | `paper/` | PLANS 2027 abstract draft, follow-up plan and earlier versions (Korean) |
 | `구매/` | Parts list and KiCad LED driver board for the H4 capture |

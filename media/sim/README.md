@@ -22,3 +22,7 @@ Unreal로 렌더링한 안개 속 광원 장면에 검출·추정 결과를 겹�
 [종합 보고서](../../experiments/h6_sim_estimator/실험보고서_점빔관측_종합.md)를 본다.
 
 원본(MPEG-4 Part 2, 약 68 MB)을 브라우저 재생용 H.264(CRF 21)로 변환한 사본이며, 해상도와 프레임 수는 원본과 같다.
+
+`preview_*.webp` 두 개는 저장소 첫 화면에서 자동 재생되도록 만든 미리보기다. 위 표의
+`fog_compare_T4_gain6.mp4`와 `T4_medium_2_close_sources_real_imu_noise_seed200_estimators_vs_truth.mp4`를
+2배속, 10 fps로 줄였다.
