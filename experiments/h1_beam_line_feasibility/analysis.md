@@ -46,7 +46,7 @@ not threshold tuning on this bag.
 
 ## Artifacts
 
-- [left contact sheet](results/samples/contact_sheet_left.png)
-- [right contact sheet](results/samples/contact_sheet_right.png)
-- [timestamp manifest](results/samples/manifest.json)
+- left contact sheet: `results/samples/contact_sheet_left.png` (not tracked)
+- right contact sheet: `results/samples/contact_sheet_right.png` (not tracked)
+- timestamp manifest: `results/samples/manifest.json` (not tracked)
 - [decoder](../../src/extract_stereo_samples.py)

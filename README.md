@@ -27,7 +27,7 @@ No real-data pose result exists yet.
 
 Click a clip for the full-length video. All simulation videos: [`media/sim/`](media/sim/README.md).
 
-Project page: <https://tech-l1.github.io/Tyndall_phenomenon_NAV/>
+Project page: <https://tech-l1.github.io/Tyndall_phenomenon_NAV/> ([한국어](https://tech-l1.github.io/Tyndall_phenomenon_NAV/ko/))
 
 ## Purpose
 
@@ -54,9 +54,11 @@ Main simulation numbers, with measured ADIS16448 IMU noise (medians over 30 seed
 
 - IMU only: 1.9–2.0 m and 0.92–0.94°.
 - Four point sources, clear to medium fog: 0.002–0.023 m, with the source map assumed exact.
-- Two sources in medium fog: adding the beam direction lowers the attitude error by a factor of 1.9–6.6.
+- Two sources in medium fog: adding the beam direction lowers the attitude error by a factor of 1.9–6.6 in the first
+  source layout. In a second layout the factor is 0.8–3.6, so the gain depends on the layout.
 - High fog: 4–14 of 30 runs diverge in 6 of 8 combinations.
-- A 2 px shift of the detected source centre reverses the beam benefit.
+- With two close sources, a 2 px shift of the detected source centre reverses the beam benefit. With four sources the
+  benefit remains at 2 px. Only one trajectory was tested.
 
 Full report with limits: `experiments/h6_sim_estimator/실험보고서_점빔관측_종합.md` (Korean).
 
@@ -82,7 +84,7 @@ Korean). The log in this repository stops at #13 (2026-10-02). Documents from H6
 | `experiments/h5_point_source_pose_synthetic/` | H5: synthetic P3P/PnP pose with 4/3/2 sources |
 | `experiments/h6_sim_estimator/` | H6–H19: point and beam ESKF study on Unreal renders (protocols, pipeline, recorded results; Korean) |
 | `media/sim/` | Rendered simulation videos (H.264, playable on GitHub) and the two README previews (animated WebP) |
-| `site/` | Project page, published to GitHub Pages by `.github/workflows/pages.yml` together with two clips from `media/sim/` |
+| `site/` | Project page, published to GitHub Pages by `.github/workflows/pages.yml` together with four clips from `media/sim/` |
 | `unreal_sim_setup.md` | Notes on the Unreal scene, source layouts and trajectories (Korean) |
 | `paper/` | PLANS 2027 abstract draft, follow-up plan and earlier versions (Korean) |
 | `구매/` | Parts list and KiCad LED driver board for the H4 capture |
