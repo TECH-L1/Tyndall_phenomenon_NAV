@@ -27,6 +27,8 @@ No real-data pose result exists yet.
 
 Click a clip for the full-length video. All simulation videos: [`media/sim/`](media/sim/README.md).
 
+Project page: <https://tech-l1.github.io/Tyndall_phenomenon_NAV/>
+
 ## Purpose
 
 - Define measurement models for scattering-revealed point sources and beam axes in a stereo-IMU estimator
@@ -80,6 +82,7 @@ Korean). The log in this repository stops at #13 (2026-10-02). Documents from H6
 | `experiments/h5_point_source_pose_synthetic/` | H5: synthetic P3P/PnP pose with 4/3/2 sources |
 | `experiments/h6_sim_estimator/` | H6–H19: point and beam ESKF study on Unreal renders (protocols, pipeline, recorded results; Korean) |
 | `media/sim/` | Rendered simulation videos (H.264, playable on GitHub) and the two README previews (animated WebP) |
+| `site/` | Project page, published to GitHub Pages by `.github/workflows/pages.yml` together with two clips from `media/sim/` |
 | `unreal_sim_setup.md` | Notes on the Unreal scene, source layouts and trajectories (Korean) |
 | `paper/` | PLANS 2027 abstract draft, follow-up plan and earlier versions (Korean) |
 | `구매/` | Parts list and KiCad LED driver board for the H4 capture |
