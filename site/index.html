@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tyndall_phenomenon_NAV: navigation by lights in fog</title>
-<meta name="description" content="Tyndall phenomenon navigation: using lamps and light beams made visible by fog as landmarks for a stereo camera and an IMU. Simulation videos, results, limits and code.">
+<meta name="description" content="Tyndall phenomenon navigation: lamps and beams made visible by fog as landmarks for a stereo camera and an IMU. Simulation videos, results and code.">
 <link rel="canonical" href="https://tech-l1.github.io/Tyndall_phenomenon_NAV/">
+<link rel="alternate" hreflang="en" href="https://tech-l1.github.io/Tyndall_phenomenon_NAV/">
+<link rel="alternate" hreflang="ko" href="https://tech-l1.github.io/Tyndall_phenomenon_NAV/ko/">
+<link rel="alternate" hreflang="x-default" href="https://tech-l1.github.io/Tyndall_phenomenon_NAV/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Tyndall_phenomenon_NAV: navigation by lights in fog">
-<meta property="og:description" content="Lamps and beams made visible by fog as landmarks for a stereo camera and an IMU. Simulation study.">
+<meta property="og:description" content="Tyndall phenomenon navigation: lamps and beams made visible by fog as landmarks for a stereo camera and an IMU. Simulation videos, results and code.">
 <meta property="og:url" content="https://tech-l1.github.io/Tyndall_phenomenon_NAV/">
 <meta property="og:image" content="https://tech-l1.github.io/Tyndall_phenomenon_NAV/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,70 +20,63 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"SoftwareSourceCode","name":"Tyndall_phenomenon_NAV","description":"Lamps and beams made visible by fog as navigation landmarks for a stereo camera and an IMU. Simulation study.","codeRepository":"https://github.com/TECH-L1/Tyndall_phenomenon_NAV","programmingLanguage":"Python","url":"https://tech-l1.github.io/Tyndall_phenomenon_NAV/"},
-{"@type":"VideoObject","name":"The same camera motion in four fog densities","description":"Unreal Engine render of four lamps in clear, low, medium and high fog. The light beams appear as the fog gets denser.","thumbnailUrl":"https://tech-l1.github.io/Tyndall_phenomenon_NAV/poster-fog.jpg","contentUrl":"https://tech-l1.github.io/Tyndall_phenomenon_NAV/media/fog-comparison.mp4","uploadDate":"2026-12-29T00:00:00+09:00","duration":"PT20S"}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "Tyndall_phenomenon_NAV",
+   "description": "Tyndall phenomenon navigation: lamps and beams made visible by fog as landmarks for a stereo camera and an IMU. Simulation videos, results and code.",
+   "codeRepository": "https://github.com/TECH-L1/Tyndall_phenomenon_NAV",
+   "programmingLanguage": "Python",
+   "url": "https://tech-l1.github.io/Tyndall_phenomenon_NAV/",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "The same camera motion in four fog densities",
+   "description": "Four renders of the same camera motion in clear, low, medium and high fog. The light beams appear as the fog gets denser.",
+   "thumbnailUrl": "https://tech-l1.github.io/Tyndall_phenomenon_NAV/poster-fog.jpg",
+   "contentUrl": "https://tech-l1.github.io/Tyndall_phenomenon_NAV/media/fog-comparison.mp4",
+   "uploadDate": "2026-12-29T00:00:00+09:00",
+   "duration": "PT20S",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Lamp and beam detection in medium fog",
+   "description": "Left and right camera images with two lamps in medium fog. Green circles mark detected lamps and orange lines mark detected beam directions.",
+   "thumbnailUrl": "https://tech-l1.github.io/Tyndall_phenomenon_NAV/poster-detection.jpg",
+   "contentUrl": "https://tech-l1.github.io/Tyndall_phenomenon_NAV/media/detection.mp4",
+   "uploadDate": "2026-12-29T00:00:00+09:00",
+   "duration": "PT20S",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Estimated paths against the true path",
+   "description": "Left: camera view with two lamps in medium fog. Right: estimated paths against the true path, and position error over time for three estimators.",
+   "thumbnailUrl": "https://tech-l1.github.io/Tyndall_phenomenon_NAV/poster-estimators.jpg",
+   "contentUrl": "https://tech-l1.github.io/Tyndall_phenomenon_NAV/media/estimators-vs-truth.mp4",
+   "uploadDate": "2026-12-29T00:00:00+09:00",
+   "duration": "PT20S",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Wrong lamp matches in high fog",
+   "description": "Two runs in high fog side by side. In the left run the filter matches detections to the wrong spot, marked WRONG. The right run has almost no wrong matches.",
+   "thumbnailUrl": "https://tech-l1.github.io/Tyndall_phenomenon_NAV/poster-high-fog.jpg",
+   "contentUrl": "https://tech-l1.github.io/Tyndall_phenomenon_NAV/media/high-fog-failure.mp4",
+   "uploadDate": "2026-12-29T00:00:00+09:00",
+   "duration": "PT10S",
+   "inLanguage": "en"
+  }
+ ]
+}
 </script>
-<style>
-:root{color-scheme:light;--ink:#141414;--mut:#595959;--line:#d9d9d6;--fog:#f1f1ee;--pts:#1f77b4;--beam:#d62728;--imu:#6b6b6b}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "IBM Plex Sans","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
-section,header,footer{padding-block:clamp(36px,5vw,76px);padding-inline:max(5vw,16px)}
-.in{max-width:1240px;margin:auto}
-header,footer{background:#000;color:#fff}
-header{padding-block:clamp(28px,4vw,56px)}
-header .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
-h1,h2,h3,p,figure,dl,dd,ul{margin:0}
-h1{font-size:clamp(32px,4.2vw,52px);line-height:1.06;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:clamp(25px,2.9vw,36px);line-height:1.14;font-weight:600;letter-spacing:-.015em;text-wrap:balance;max-width:24em}
-h3{font-size:18px;line-height:1.3;font-weight:600}
-p{max-width:66ch}
-a{color:inherit;text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--pts);outline-offset:3px}
-.name{color:#c9c9c9;margin-bottom:14px;overflow-wrap:anywhere}
-.lede{font-size:17px;color:#e4e4e4;margin-top:20px}
-.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.go a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid #8a8a8a;border-radius:4px;text-decoration:none}
-.go a:first-child{background:#fff;color:#000;border-color:#fff;font-weight:600}
-.go a:hover{text-decoration:underline}
-.note{color:#c9c9c9;font-size:15px;margin-top:22px;padding-top:16px;border-top:1px solid #3a3a3a}
-video{display:block;width:100%;height:auto;background:#000}
-figcaption{font-size:14px;color:var(--mut);margin-top:10px;max-width:80ch}
-header figcaption{color:#bdbdbd}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:28px}
-.two dl{display:grid;gap:22px}
-dt{font-weight:600;font-size:18px}
-svg{display:block;width:100%;height:auto}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,40px);margin:30px 0 28px}
-.nums div{border-top:4px solid var(--c);padding-top:12px}
-.nums b{display:block;font-size:clamp(28px,5vw,60px);line-height:1.05;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
-.nums span{display:block;color:var(--mut);margin-top:6px;line-height:1.35}
-.gap{margin-top:16px}
-.fog{background:var(--fog)}
-.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin:26px 0 10px}
-.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:-1px}
-.key .bar::before{width:3px;height:16px;border-radius:0;vertical-align:-3px}
-.row{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr) 8rem;gap:18px;align-items:center;padding-block:9px;border-top:1px solid var(--line);font-size:15px}
-.row small{display:block;color:var(--mut);font-size:13px;line-height:1.3}
-.tr{position:relative;height:22px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 33.3333%);border-right:1px solid var(--line)}
-.tr i{position:absolute;top:50%;left:calc(var(--v)/3*100%);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff}
-.tr .l{left:calc(var(--b)/3*100%);width:calc((var(--a) - var(--b))/3*100%);height:2px;margin:-1px 0 0;border-radius:0;background:#a8a8a8;box-shadow:none}
-.tr .g{width:3px;height:20px;margin:-10px 0 0 -1.5px;border-radius:0;box-shadow:none}
-.val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ax{border:0;padding:0;font-size:13px;color:var(--mut)}
-.ax div{position:relative;height:18px}.ax b{position:absolute;left:calc(var(--v)/3*100%);transform:translateX(-50%);font-weight:400}
-.lim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(20px,3vw,48px);margin-top:30px;padding:0;list-style:none}
-.lim li{border-top:1px solid #b5b5b1;padding-top:14px}
-.lim p{margin-top:6px}
-.links{display:grid;gap:10px;margin-top:20px;padding:0;list-style:none}
-.ko{word-break:keep-all}.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px clamp(20px,3vw,48px);margin-top:20px}
-footer p{color:#cfcfcf}
-footer h2{margin-bottom:8px}
-@media(max-width:860px){header .in,.two,.cols{grid-template-columns:minmax(0,1fr)}.lim{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.lim{grid-template-columns:minmax(0,1fr)}.nums span{font-size:14px}.row{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.row .tr,.ax div{grid-column:1/-1;order:3}.ax span:empty{display:none}}
-</style>
 </head>
 <body>
 <header><div class="in">
@@ -87,7 +84,7 @@ footer h2{margin-bottom:8px}
     <p class="name">Tyndall_phenomenon_NAV</p>
     <h1>Navigation by the lights that fog reveals</h1>
     <p class="lede">Fog washes out the surface detail that visual-inertial navigation relies on. It also scatters light toward the camera, so lamps and their beams stand out (the Tyndall phenomenon). This project tests whether lamps at known positions can serve as landmarks for a stereo camera and an IMU.</p>
-    <div class="go"><a href="https://github.com/TECH-L1/Tyndall_phenomenon_NAV">Code and results on GitHub</a><a href="#ko" lang="ko">한국어 요약</a></div>
+    <div class="go"><a href="https://github.com/TECH-L1/Tyndall_phenomenon_NAV">Code and results on GitHub</a><a href="ko/" lang="ko" hreflang="ko">한국어</a></div>
     <p class="note">Every result here comes from simulation. There is no real camera result yet, and the project has been on hold since 18 October 2026.</p>
   </div>
   <figure>
@@ -109,7 +106,7 @@ footer h2{margin-bottom:8px}
       <path d="M310 110A60 60 0 0 1 277.6 163.3" fill="none" stroke="#fff" stroke-width="2.5"/>
       <circle cx="250" cy="110" r="9" fill="#fff"/>
       <g stroke="#bdbdbd" stroke-width="2" stroke-dasharray="7 6" fill="none"><circle cx="196" cy="134" r="10"/><path d="M200 144 300 400"/></g>
-      <g fill="#fff" font-size="19" font-family="inherit"><text x="250" y="84" text-anchor="middle">point (u, v)</text><text x="322" y="146">beam angle ψ</text><text x="24" y="262" fill="#cfcfcf">predicted from</text><text x="24" y="286" fill="#cfcfcf">the lamp map</text></g>
+      <g fill="#fff"><text x="250" y="80" text-anchor="middle">point (u, v)</text><text x="324" y="150">beam angle ψ</text><text x="20" y="262" fill="#cfcfcf">predicted from</text><text x="20" y="296" fill="#cfcfcf">the lamp map</text></g>
     </svg>
     <dl>
       <div><dt>Point</dt><dd>Where the lamp appears in the image. This is the main measurement.</dd></div>
@@ -117,57 +114,84 @@ footer h2{margin-bottom:8px}
       <div><dt>One filter for both</dt><dd>An error-state Kalman filter carries the pose forward with the IMU and predicts both measurements from a surveyed map of the lamps. The difference from what the camera sees corrects the pose.</dd></div>
     </dl>
   </div>
+  <figure class="clip">
+    <video controls muted playsinline preload="none" width="1280" height="430" poster="poster-detection.jpg" src="media/detection.mp4" aria-label="Left and right camera images with two lamps in medium fog. Green circles mark detected lamps and orange lines mark detected beam directions."></video>
+    <figcaption>Detection in the left and right images, medium fog, two lamps. Green circles are lamp candidates and orange lines are beam directions. Where a lamp gets two circles, the filter chooses using its own prediction. The clips call lamps “sources” and fog “haze”.</figcaption>
+  </figure>
 </div></section>
 
 <section class="fog"><div class="in">
-  <h2>Two lamps hold the position error to centimetres</h2>
+  <h2>In medium fog, two lamps hold the position error to centimetres</h2>
   <div class="nums">
-    <div style="--c:var(--imu)"><b>2.0 m</b><span>IMU only</span></div>
-    <div style="--c:var(--pts)"><b>5.2 cm</b><span>IMU + lamp points</span></div>
-    <div style="--c:var(--beam)"><b>1.1 cm</b><span>IMU + points + beam direction</span></div>
+    <div style="--c:var(--imu)"><b>2.0 m</b><span>IMU only</span></div>
+    <div style="--c:var(--pts)"><b>5.2 cm</b><span>IMU + lamp points</span></div>
+    <div style="--c:var(--beam)"><b>1.1 cm</b><span>IMU + points + beam direction</span></div>
   </div>
   <figure>
     <video controls muted playsinline preload="none" width="1280" height="720" poster="poster-estimators.jpg" src="media/estimators-vs-truth.mp4" aria-label="Left: camera view with two lamps in medium fog. Right: estimated paths against the true path, and position error over time for three estimators."></video>
-    <figcaption>Medium fog, two close lamps, motion in all six axes, noise from a real ADIS16448 IMU recording. The numbers are medians over 30 noise seeds of the RMS error in the last 10 s of a 20 s run. The clip shows one of those runs (seed 200).</figcaption>
+    <figcaption>Medium fog, two close lamps, motion in all six axes. The numbers are medians over 30 noise seeds of the RMS error in the last 10 s of a 20 s run. The clip shows one of those runs (seed 200).</figcaption>
   </figure>
-  <p class="gap">This is one of eight two-lamp cases. Across all eight, points alone gave 2.0–8.3 cm and points with beam direction gave 0.9–3.5 cm. The lamp map is assumed to be exact.</p>
+  <p class="gap">This is one of eight two-lamp cases. Across all eight, points alone gave <span class="nb">2.0–8.3</span> cm and points with beam direction gave <span class="nb">0.9–3.5</span> cm. With four lamps, points alone gave <span class="nb">0.3–2.3</span> cm in clear to medium fog. The lamp map is assumed to be exact.</p>
 </div></section>
 
 <section><div class="in">
-  <h2>Beam direction cuts attitude error by 1.9 to 6.6 times</h2>
-  <p class="gap">With points alone, attitude was worse than with the IMU alone in four of the eight cases. Adding the beam direction brought all eight below it. The beam did not always help position: in three of the four far-apart cases, position error rose by 4–16%.</p>
+  <h2>In the first lamp layout, beam direction cuts attitude error by 1.9 to 6.6 times</h2>
+  <p class="gap">With points alone, attitude was worse than with the IMU alone in four of the eight cases. Adding the beam direction brought all eight below it. The gain held in two larger and faster motions (1.8 to 6.0 times). The beam did not always help position: in three of the four far-apart cases, position error rose by <span class="nb">4–16</span>%.</p>
   <div class="key"><span class="bar" style="--c:var(--imu)">IMU only</span><span style="--c:var(--pts)">IMU + lamp points</span><span style="--c:var(--beam)">IMU + points + beam direction</span></div>
-  <div class="row" title="IMU only 0.93°, points 0.90°, points + beam 0.47°"><span>Forward + yaw<small>Two lamps close together</small></span><div class="tr" style="--a:0.898;--b:0.467"><i class="l"></i><i class="g" style="--v:0.927;--c:var(--imu)"></i><i style="--v:0.898;--c:var(--pts)"></i><i style="--v:0.467;--c:var(--beam)"></i></div><span class="val">0.90° → 0.47°</span></div>
-  <div class="row" title="IMU only 0.92°, points 2.11°, points + beam 0.87°"><span>Sideways + yaw<small>Two lamps close together</small></span><div class="tr" style="--a:2.114;--b:0.865"><i class="l"></i><i class="g" style="--v:0.924;--c:var(--imu)"></i><i style="--v:2.114;--c:var(--pts)"></i><i style="--v:0.865;--c:var(--beam)"></i></div><span class="val">2.11° → 0.87°</span></div>
-  <div class="row" title="IMU only 0.93°, points 2.55°, points + beam 0.39°"><span>Vertical + pitch<small>Two lamps close together</small></span><div class="tr" style="--a:2.551;--b:0.386"><i class="l"></i><i class="g" style="--v:0.931;--c:var(--imu)"></i><i style="--v:2.551;--c:var(--pts)"></i><i style="--v:0.386;--c:var(--beam)"></i></div><span class="val">2.55° → 0.39°</span></div>
-  <div class="row" title="IMU only 0.94°, points 1.88°, points + beam 0.45°"><span>All six axes<small>Two lamps close together</small></span><div class="tr" style="--a:1.878;--b:0.453"><i class="l"></i><i class="g" style="--v:0.944;--c:var(--imu)"></i><i style="--v:1.878;--c:var(--pts)"></i><i style="--v:0.453;--c:var(--beam)"></i></div><span class="val">1.88° → 0.45°</span></div>
-  <div class="row" title="IMU only 0.93°, points 0.66°, points + beam 0.27°"><span>Forward + yaw<small>Two lamps far apart</small></span><div class="tr" style="--a:0.661;--b:0.273"><i class="l"></i><i class="g" style="--v:0.927;--c:var(--imu)"></i><i style="--v:0.661;--c:var(--pts)"></i><i style="--v:0.273;--c:var(--beam)"></i></div><span class="val">0.66° → 0.27°</span></div>
-  <div class="row" title="IMU only 0.92°, points 0.70°, points + beam 0.18°"><span>Sideways + yaw<small>Two lamps far apart</small></span><div class="tr" style="--a:0.699;--b:0.178"><i class="l"></i><i class="g" style="--v:0.924;--c:var(--imu)"></i><i style="--v:0.699;--c:var(--pts)"></i><i style="--v:0.178;--c:var(--beam)"></i></div><span class="val">0.70° → 0.18°</span></div>
-  <div class="row" title="IMU only 0.93°, points 1.82°, points + beam 0.65°"><span>Vertical + pitch<small>Two lamps far apart</small></span><div class="tr" style="--a:1.818;--b:0.652"><i class="l"></i><i class="g" style="--v:0.931;--c:var(--imu)"></i><i style="--v:1.818;--c:var(--pts)"></i><i style="--v:0.652;--c:var(--beam)"></i></div><span class="val">1.82° → 0.65°</span></div>
-  <div class="row" title="IMU only 0.94°, points 0.75°, points + beam 0.29°"><span>All six axes<small>Two lamps far apart</small></span><div class="tr" style="--a:0.750;--b:0.286"><i class="l"></i><i class="g" style="--v:0.944;--c:var(--imu)"></i><i style="--v:0.750;--c:var(--pts)"></i><i style="--v:0.286;--c:var(--beam)"></i></div><span class="val">0.75° → 0.29°</span></div>
+  <div class="row"><span>Forward + yaw<small>Two lamps close together</small></span><div class="tr" style="--a:0.898;--b:0.467"><i class="l"></i><i class="g" style="--v:0.927;--c:var(--imu)"></i><i style="--v:0.898;--c:var(--pts)"></i><i style="--v:0.467;--c:var(--beam)"></i></div><span class="val">0.90° → 0.47°</span></div>
+  <div class="row"><span>Sideways + yaw<small>Two lamps close together</small></span><div class="tr" style="--a:2.114;--b:0.865"><i class="l"></i><i class="g" style="--v:0.924;--c:var(--imu)"></i><i style="--v:2.114;--c:var(--pts)"></i><i style="--v:0.865;--c:var(--beam)"></i></div><span class="val">2.11° → 0.87°</span></div>
+  <div class="row"><span>Vertical + pitch<small>Two lamps close together</small></span><div class="tr" style="--a:2.551;--b:0.386"><i class="l"></i><i class="g" style="--v:0.931;--c:var(--imu)"></i><i style="--v:2.551;--c:var(--pts)"></i><i style="--v:0.386;--c:var(--beam)"></i></div><span class="val">2.55° → 0.39°</span></div>
+  <div class="row"><span>All six axes<small>Two lamps close together</small></span><div class="tr" style="--a:1.878;--b:0.453"><i class="l"></i><i class="g" style="--v:0.944;--c:var(--imu)"></i><i style="--v:1.878;--c:var(--pts)"></i><i style="--v:0.453;--c:var(--beam)"></i></div><span class="val">1.88° → 0.45°</span></div>
+  <div class="row"><span>Forward + yaw<small>Two lamps far apart</small></span><div class="tr" style="--a:0.661;--b:0.273"><i class="l"></i><i class="g" style="--v:0.927;--c:var(--imu)"></i><i style="--v:0.661;--c:var(--pts)"></i><i style="--v:0.273;--c:var(--beam)"></i></div><span class="val">0.66° → 0.27°</span></div>
+  <div class="row"><span>Sideways + yaw<small>Two lamps far apart</small></span><div class="tr" style="--a:0.699;--b:0.178"><i class="l"></i><i class="g" style="--v:0.924;--c:var(--imu)"></i><i style="--v:0.699;--c:var(--pts)"></i><i style="--v:0.178;--c:var(--beam)"></i></div><span class="val">0.70° → 0.18°</span></div>
+  <div class="row"><span>Vertical + pitch<small>Two lamps far apart</small></span><div class="tr" style="--a:1.818;--b:0.652"><i class="l"></i><i class="g" style="--v:0.931;--c:var(--imu)"></i><i style="--v:1.818;--c:var(--pts)"></i><i style="--v:0.652;--c:var(--beam)"></i></div><span class="val">1.82° → 0.65°</span></div>
+  <div class="row"><span>All six axes<small>Two lamps far apart</small></span><div class="tr" style="--a:0.750;--b:0.286"><i class="l"></i><i class="g" style="--v:0.944;--c:var(--imu)"></i><i style="--v:0.750;--c:var(--pts)"></i><i style="--v:0.286;--c:var(--beam)"></i></div><span class="val">0.75° → 0.29°</span></div>
   <div class="row ax"><span></span><div><b style="--v:0">0°</b><b style="--v:1">1°</b><b style="--v:2">2°</b><b style="--v:3">3°</b></div><span></span></div>
-  <p class="gap" style="font-size:14px;color:var(--mut)">Median attitude RMS error over 30 seeds, medium fog, two lamps. Right column: points → points + beam. Source: <a href="https://github.com/TECH-L1/Tyndall_phenomenon_NAV/blob/main/experiments/h6_sim_estimator/results_h15r/h15r_summary.md">h15r_summary.md</a>.</p>
+  <p class="gap src">Median attitude RMS error over 30 seeds, medium fog, two lamps. Numbers on each row: points → points + beam. Source: <a href="https://github.com/TECH-L1/Tyndall_phenomenon_NAV/blob/main/experiments/h6_sim_estimator/results_h15r/h15r_summary.md">h15r_summary.md</a>.</p>
+  <details>
+    <summary>All eight cases as numbers, with position</summary>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Motion, lamps</th><th scope="col">Attitude °<br>IMU only</th><th scope="col">Attitude °<br>+ points</th><th scope="col">Attitude °<br>+ points + beam</th><th scope="col">Position cm<br>IMU only</th><th scope="col">Position cm<br>+ points</th><th scope="col">Position cm<br>+ points + beam</th></tr></thead>
+      <tbody>
+      <tr><td>Forward + yaw, close</td><td>0.93</td><td>0.90</td><td>0.47</td><td>195.0</td><td>2.3</td><td>0.9</td></tr>
+      <tr><td>Sideways + yaw, close</td><td>0.92</td><td>2.11</td><td>0.87</td><td>196.9</td><td>6.5</td><td>2.4</td></tr>
+      <tr><td>Vertical + pitch, close</td><td>0.93</td><td>2.55</td><td>0.39</td><td>188.0</td><td>8.3</td><td>1.1</td></tr>
+      <tr><td>All six axes, close</td><td>0.94</td><td>1.88</td><td>0.45</td><td>201.2</td><td>5.2</td><td>1.1</td></tr>
+      <tr><td>Forward + yaw, far apart</td><td>0.93</td><td>0.66</td><td>0.27</td><td>195.0</td><td>2.0</td><td>2.4</td></tr>
+      <tr><td>Sideways + yaw, far apart</td><td>0.92</td><td>0.70</td><td>0.18</td><td>196.9</td><td>3.1</td><td>3.5</td></tr>
+      <tr><td>Vertical + pitch, far apart</td><td>0.93</td><td>1.82</td><td>0.65</td><td>188.0</td><td>6.0</td><td>3.4</td></tr>
+      <tr><td>All six axes, far apart</td><td>0.94</td><td>0.75</td><td>0.29</td><td>201.2</td><td>2.2</td><td>2.2</td></tr>
+      </tbody>
+    </table></div>
+  </details>
 </div></section>
 
 <section class="fog"><div class="in">
-  <h2>Where it fails, and what is still untested</h2>
-  <ul class="lim">
-    <li><h3>High fog</h3><p>With the default settings, 4 to 14 of 30 runs diverged in six of eight cases. Assuming 3 px of lamp noise instead of 1 px stopped this, but raised attitude error in medium fog by up to 1.4 times.</p></li>
-    <li><h3>Lamp centre off by 2 px</h3><p>A shift this small in the detected lamp centre turns the beam's benefit into a loss.</p></li>
-    <li><h3>Survey accuracy</h3><p>A 5 mm error in lamp position already weakens the beam's benefit. A 0.5° error in beam axis is tolerated, but 1° is not.</p></li>
-    <li><h3>Four well-placed lamps</h3><p>In a second layout, four lamps gave 0.13–0.31° from points alone, and the beam added nothing.</p></li>
-    <li><h3>No texture-based comparison</h3><p>The rendered fog did not hide the floor pattern, so the method has not been compared with ordinary visual-inertial navigation.</p></li>
-    <li><h3>No real capture</h3><p>The next step is a recording with an OAK-D stereo camera. It is waiting on recalibration of that camera.</p></li>
-  </ul>
+  <h2>How it was tested</h2>
+  <dl class="spec">
+    <div><dt>Scene</dt><dd>Unreal Engine 5.8.2 with volumetric fog at four densities, and up to four lamps 1.5 to 3 m from the start.</dd></div>
+    <div><dt>Camera</dt><dd>Stereo, 640 × 400, 20 fps, 90° field of view, 75 mm baseline. Images have no sensor noise, so 0.5 px and 1° of noise were added to the detections.</dd></div>
+    <div><dt>IMU</dt><dd>Synthetic, 100 Hz. The noise comes from a 4-hour recording of an ADIS16448.</dd></div>
+    <div><dt>Motion</dt><dd>Six 20 s motions. The eight cases above use the four slower ones, up to 0.19 m/s and 5°/s. The fastest reaches 15°/s.</dd></div>
+    <div><dt>Runs</dt><dd>30 noise seeds per case, all on the same rendered images. Each run starts with about 5 cm and 1° of pose error.</dd></div>
+    <div><dt>Criteria</dt><dd>Pass criteria were written down before each stage ran, and misses are reported as misses. See the <a href="https://github.com/TECH-L1/Tyndall_phenomenon_NAV/tree/main/experiments/h6_sim_estimator">protocols and results</a>.</dd></div>
+  </dl>
 </div></section>
 
-<section id="ko" lang="ko" class="ko"><div class="in">
-  <h2>한국어 요약</h2>
-  <div class="cols">
-  <p>안개 속에서는 벽과 바닥의 무늬가 흐려져 영상-관성 항법이 어려워집니다. 반대로 광원과 빛줄기는 틴들 현상(빛의 산란) 덕분에 더 잘 보입니다. 이 연구는 위치를 미리 측량한 광원을 스테레오 카메라와 IMU의 항법 기준점으로 쓸 수 있는지 시뮬레이션으로 확인합니다.</p>
-  <p>중간 안개에서 가까운 광원 2개를 쓴 한 조건의 위치 오차(30회 중앙값)는 IMU만 쓰면 2.0 m, 광원 위치를 더하면 5.2 cm, 빛줄기 방향까지 더하면 1.1 cm였습니다. 광원이 2개인 여덟 조건에서 빛줄기 방향은 자세 오차를 1.9–6.6배 줄였습니다.</p>
-  <p>짙은 안개에서는 기본 설정이 실패했고, 광원 중심 검출이 2픽셀만 어긋나도 빛줄기의 이득이 사라졌습니다. 실제 카메라로 얻은 결과는 아직 없으며, 연구는 2026년 10월 18일부터 보류 중입니다.</p>
-  </div>
+<section><div class="in">
+  <h2>Where it fails, and what is still untested</h2>
+  <ul class="lim">
+    <li><h3>High fog</h3><p>With the default settings, 4 to 14 of 30 runs diverged in six of eight cases. Assuming 3 px of lamp noise instead of 1 px stopped this, but raised attitude error in medium fog by up to 1.4 times.</p></li>
+    <li><h3>The gain depends on lamp layout</h3><p>In a second layout with two lamps, the beam ranged from 1.2 times worse to 3.6 times better. With four lamps there, points alone gave <span class="nb">0.13–0.31</span>° and the beam changed little.</p></li>
+    <li><h3>Lamp centre off by 2 px</h3><p>With two close lamps, a shift this small in the detected centres turned the beam’s benefit into a loss. With four lamps the benefit remained. Only one motion was tested.</p></li>
+    <li><h3>Survey accuracy</h3><p>In one of two motions tested, a 5 mm error in lamp position or a 1° error in beam axis was enough to miss the target for the beam’s benefit. A 0.5° axis error was tolerated.</p></li>
+    <li><h3>Rendered fog is not real fog</h3><p>Fog density is a renderer setting, not a measured value. It also did not hide the floor pattern, so there is no comparison with ordinary visual-inertial navigation.</p></li>
+    <li><h3>No real capture</h3><p>The next step is a recording with an OAK-D stereo camera. It is waiting on recalibration of that camera.</p></li>
+  </ul>
+  <figure class="clip">
+    <video controls muted playsinline preload="none" width="1792" height="600" poster="poster-high-fog.jpg" src="media/high-fog-failure.mp4" aria-label="Two runs in high fog side by side. In the left run the filter matches detections to the wrong spot, marked WRONG. The right run has almost no wrong matches."></video>
+    <figcaption>Why high fog fails: the first two seconds of two runs, slowed 5×. On the left the filter locks onto bright fog beside the lamp (marked WRONG). On the right it almost never does.</figcaption>
+  </figure>
 </div></section>
 </main>
 
