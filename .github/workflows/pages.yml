@@ -1,0 +1,41 @@
+name: pages
+
+# 소개 페이지(site/)와 media/sim/의 영상을 묶어 GitHub Pages로 배포한다.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "media/sim/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Collect page and videos
+        run: |
+          mkdir -p _site/media
+          cp -r site/. _site/
+          cp media/sim/fog_compare_T4_gain6.mp4 _site/media/fog-comparison.mp4
+          cp media/sim/T4_medium_2_close_sources_real_imu_noise_seed200_estimators_vs_truth.mp4 _site/media/estimators-vs-truth.mp4
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5
