@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>틴들 현상 항법: 안개 속 빛으로 위치 찾기 | Tyndall_phenomenon_NAV</title>
+<meta name="description" content="안개 속에서 틴들 현상으로 드러난 광원과 빛줄기를 스테레오 카메라와 IMU의 항법 기준점으로 쓰는 연구입니다. 시뮬레이션 영상, 결과, 한계, 코드를 공개합니다.">
+<link rel="canonical" href="https://tech-l1.github.io/Tyndall_phenomenon_NAV/ko/">
+<link rel="alternate" hreflang="en" href="https://tech-l1.github.io/Tyndall_phenomenon_NAV/">
+<link rel="alternate" hreflang="ko" href="https://tech-l1.github.io/Tyndall_phenomenon_NAV/ko/">
+<link rel="alternate" hreflang="x-default" href="https://tech-l1.github.io/Tyndall_phenomenon_NAV/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="틴들 현상 항법: 안개 속 빛으로 위치 찾기 | Tyndall_phenomenon_NAV">
+<meta property="og:description" content="안개 속에서 틴들 현상으로 드러난 광원과 빛줄기를 스테레오 카메라와 IMU의 항법 기준점으로 쓰는 연구입니다. 시뮬레이션 영상, 결과, 한계, 코드를 공개합니다.">
+<meta property="og:url" content="https://tech-l1.github.io/Tyndall_phenomenon_NAV/ko/">
+<meta property="og:image" content="https://tech-l1.github.io/Tyndall_phenomenon_NAV/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M9 9 31 17 22 31z' fill='%23d62728'/%3E%3Ccircle cx='9' cy='9' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "Tyndall_phenomenon_NAV",
+   "description": "안개 속에서 틴들 현상으로 드러난 광원과 빛줄기를 스테레오 카메라와 IMU의 항법 기준점으로 쓰는 연구입니다. 시뮬레이션 영상, 결과, 한계, 코드를 공개합니다.",
+   "codeRepository": "https://github.com/TECH-L1/Tyndall_phenomenon_NAV",
+   "programmingLanguage": "Python",
+   "url": "https://tech-l1.github.io/Tyndall_phenomenon_NAV/ko/",
+   "inLanguage": "ko"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "같은 카메라 움직임, 네 가지 안개 농도",
+   "description": "같은 카메라 움직임을 안개 없음, 낮음, 중간, 높음으로 렌더링한 네 화면입니다. 안개가 짙어질수록 빛줄기가 드러납니다.",
+   "thumbnailUrl": "https://tech-l1.github.io/Tyndall_phenomenon_NAV/poster-fog.jpg",
+   "contentUrl": "https://tech-l1.github.io/Tyndall_phenomenon_NAV/media/fog-comparison.mp4",
+   "uploadDate": "2026-12-29T00:00:00+09:00",
+   "duration": "PT20S",
+   "inLanguage": "ko"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "중간 안개에서 광원과 빛줄기 검출",
+   "description": "중간 안개에서 광원 2개를 찍은 좌우 카메라 영상입니다. 초록 원은 검출한 광원, 주황 선은 검출한 빛줄기 방향입니다.",
+   "thumbnailUrl": "https://tech-l1.github.io/Tyndall_phenomenon_NAV/poster-detection.jpg",
+   "contentUrl": "https://tech-l1.github.io/Tyndall_phenomenon_NAV/media/detection.mp4",
+   "uploadDate": "2026-12-29T00:00:00+09:00",
+   "duration": "PT20S",
+   "inLanguage": "ko"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "추정 궤적과 참값 비교",
+   "description": "왼쪽은 중간 안개에서 광원 2개를 본 카메라 화면, 오른쪽은 세 추정기의 궤적과 참값, 시간에 따른 위치 오차입니다.",
+   "thumbnailUrl": "https://tech-l1.github.io/Tyndall_phenomenon_NAV/poster-estimators.jpg",
+   "contentUrl": "https://tech-l1.github.io/Tyndall_phenomenon_NAV/media/estimators-vs-truth.mp4",
+   "uploadDate": "2026-12-29T00:00:00+09:00",
+   "duration": "PT20S",
+   "inLanguage": "ko"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "짙은 안개에서 잘못 짝지은 광원",
+   "description": "짙은 안개에서 두 번 실행한 결과를 나란히 놓은 영상입니다. 왼쪽은 엉뚱한 곳을 광원으로 짝지어 WRONG으로 표시되고, 오른쪽은 잘못 짝지은 경우가 거의 없습니다.",
+   "thumbnailUrl": "https://tech-l1.github.io/Tyndall_phenomenon_NAV/poster-high-fog.jpg",
+   "contentUrl": "https://tech-l1.github.io/Tyndall_phenomenon_NAV/media/high-fog-failure.mp4",
+   "uploadDate": "2026-12-29T00:00:00+09:00",
+   "duration": "PT10S",
+   "inLanguage": "ko"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header><div class="in">
+  <div>
+    <p class="name">Tyndall_phenomenon_NAV</p>
+    <h1>안개가 드러낸 빛으로 위치를 찾는 항법</h1>
+    <p class="lede">안개 속에서는 벽과 바닥의 무늬가 흐려져 영상-관성 항법이 어려워집니다. 반대로 광원과 빛줄기는 빛이 산란되면서(틴들 현상) 더 잘 보입니다. 이 연구는 위치를 미리 측량한 광원을 스테레오 카메라와 IMU의 항법 기준점으로 쓸 수 있는지 시험합니다.</p>
+    <div class="go"><a href="https://github.com/TECH-L1/Tyndall_phenomenon_NAV">GitHub에서 코드와 결과 보기</a><a href="../" lang="en" hreflang="en">English</a></div>
+    <p class="note">이 페이지의 결과는 모두 시뮬레이션입니다. 실제 카메라로 얻은 결과는 아직 없으며, 연구는 2026년 10월 18일부터 보류 중입니다.</p>
+  </div>
+  <figure>
+    <video autoplay muted loop playsinline controls width="960" height="600" poster="../poster-fog.jpg" src="../media/fog-comparison.mp4#t=5" aria-label="같은 카메라 움직임을 안개 없음, 낮음, 중간, 높음으로 렌더링한 네 화면입니다. 안개가 짙어질수록 빛줄기가 드러납니다."></video>
+    <figcaption>같은 카메라 움직임을 네 가지 안개 농도로 렌더링한 영상(Unreal Engine). 보기 쉽도록 밝기를 6배 높였습니다.</figcaption>
+  </figure>
+</div></header>
+
+<main>
+<section><div class="in">
+  <h2>광원 하나에서 두 가지를 잽니다</h2>
+  <div class="two">
+    <svg viewBox="0 0 640 400" role="img" aria-label="카메라 영상을 그린 그림입니다. 광원은 픽셀 (u, v)의 점으로, 빛줄기는 각도 ψ로 뻗은 선으로 보입니다. 옆의 점선은 필터가 예측한 위치입니다.">
+      <defs><linearGradient id="b" x1="0" y1="0" x2=".55" y2="1"><stop offset="0" stop-color="#ff6a5e"/><stop offset="1" stop-color="#5a0f0c"/></linearGradient></defs>
+      <rect width="640" height="400" fill="#000"/>
+      <path d="M250 110 470 400H330Z" fill="url(#b)"/>
+      <path d="M250 110 400 400" stroke="#fff" stroke-width="2.5"/>
+      <path d="M250 110H360" stroke="#fff" stroke-width="1.5"/>
+      <path d="M310 110A60 60 0 0 1 277.6 163.3" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="250" cy="110" r="9" fill="#fff"/>
+      <g stroke="#bdbdbd" stroke-width="2" stroke-dasharray="7 6" fill="none"><circle cx="196" cy="134" r="10"/><path d="M200 144 300 400"/></g>
+      <g fill="#fff"><text x="250" y="80" text-anchor="middle">점 (u, v)</text><text x="324" y="150">빛줄기 각도 ψ</text><text x="20" y="262" fill="#cfcfcf">광원 지도로</text><text x="20" y="296" fill="#cfcfcf">예측한 위치</text></g>
+    </svg>
+    <dl>
+      <div><dt>점</dt><dd>영상에서 광원이 보이는 위치입니다. 주된 측정값입니다.</dd></div>
+      <div><dt>빛줄기 방향</dt><dd>영상에서 빛줄기가 뻗은 각도입니다. 보이는 광원이 적을 때 자세 추정을 돕습니다.</dd></div>
+      <div><dt>필터 하나로 결합</dt><dd>오차 상태 칼만 필터가 IMU로 위치와 자세를 이어 가면서, 측량한 광원 지도로 두 측정값을 예측합니다. 실제 영상과의 차이로 위치와 자세를 바로잡습니다.</dd></div>
+    </dl>
+  </div>
+  <figure class="clip">
+    <video controls muted playsinline preload="none" width="1280" height="430" poster="../poster-detection.jpg" src="../media/detection.mp4" aria-label="중간 안개에서 광원 2개를 찍은 좌우 카메라 영상입니다. 초록 원은 검출한 광원, 주황 선은 검출한 빛줄기 방향입니다."></video>
+    <figcaption>중간 안개, 광원 2개일 때 좌우 영상의 검출 결과입니다. 초록 원은 광원 후보, 주황 선은 빛줄기 방향입니다. 한 광원에 원이 두 개 생기면 필터가 자신의 예측을 기준으로 고릅니다. 영상 속 source는 광원, haze는 안개를 뜻합니다.</figcaption>
+  </figure>
+</div></section>
+
+<section class="fog"><div class="in">
+  <h2>중간 안개에서 광원 2개로 위치 오차를 cm 수준으로 묶습니다</h2>
+  <div class="nums">
+    <div style="--c:var(--imu)"><b>2.0 m</b><span>IMU만</span></div>
+    <div style="--c:var(--pts)"><b>5.2 cm</b><span>IMU + 광원 점</span></div>
+    <div style="--c:var(--beam)"><b>1.1 cm</b><span>IMU + 점 + 빛줄기 방향</span></div>
+  </div>
+  <figure>
+    <video controls muted playsinline preload="none" width="1280" height="720" poster="../poster-estimators.jpg" src="../media/estimators-vs-truth.mp4" aria-label="왼쪽은 중간 안개에서 광원 2개를 본 카메라 화면, 오른쪽은 세 추정기의 궤적과 참값, 시간에 따른 위치 오차입니다."></video>
+    <figcaption>중간 안개, 가까운 광원 2개, 6축 운동 조건입니다. 숫자는 20초 주행 중 마지막 10초의 RMS 오차를 잡음 시드 30개에서 구한 중앙값입니다. 영상은 그중 한 번(시드 200)입니다.</figcaption>
+  </figure>
+  <p class="gap">광원이 2개인 여덟 조건 중 하나입니다. 여덟 조건 전체에서는 점만 쓰면 <span class="nb">2.0–8.3</span> cm, 빛줄기 방향까지 쓰면 <span class="nb">0.9–3.5</span> cm였습니다. 광원이 4개면 안개가 없을 때부터 중간 안개까지 점만으로 <span class="nb">0.3–2.3</span> cm였습니다. 광원 지도는 정확하다고 가정했습니다.</p>
+</div></section>
+
+<section><div class="in">
+  <h2>첫 번째 광원 배치에서 빛줄기 방향은 자세 오차를 <span class="nb">1.9–6.6</span>배 줄였습니다</h2>
+  <p class="gap">점만 쓰면 여덟 조건 중 네 조건에서 IMU만 쓸 때보다 자세가 나빴습니다. 빛줄기 방향을 더하자 여덟 조건 모두 IMU만 쓸 때보다 좋아졌습니다. 더 크고 빠른 두 운동에서도 이득이 유지됐습니다(<span class="nb">1.8–6.0</span>배). 위치에는 늘 도움이 되지는 않아서, 광원이 멀리 떨어진 네 조건 중 세 조건에서 위치 오차가 <span class="nb">4–16</span>% 늘었습니다.</p>
+  <div class="key"><span class="bar" style="--c:var(--imu)">IMU만</span><span style="--c:var(--pts)">IMU + 광원 점</span><span style="--c:var(--beam)">IMU + 점 + 빛줄기 방향</span></div>
+  <div class="row"><span>전후 이동 + 요<small>가까운 광원 2개</small></span><div class="tr" style="--a:0.898;--b:0.467"><i class="l"></i><i class="g" style="--v:0.927;--c:var(--imu)"></i><i style="--v:0.898;--c:var(--pts)"></i><i style="--v:0.467;--c:var(--beam)"></i></div><span class="val">0.90° → 0.47°</span></div>
+  <div class="row"><span>좌우 이동 + 요<small>가까운 광원 2개</small></span><div class="tr" style="--a:2.114;--b:0.865"><i class="l"></i><i class="g" style="--v:0.924;--c:var(--imu)"></i><i style="--v:2.114;--c:var(--pts)"></i><i style="--v:0.865;--c:var(--beam)"></i></div><span class="val">2.11° → 0.87°</span></div>
+  <div class="row"><span>상하 이동 + 피치<small>가까운 광원 2개</small></span><div class="tr" style="--a:2.551;--b:0.386"><i class="l"></i><i class="g" style="--v:0.931;--c:var(--imu)"></i><i style="--v:2.551;--c:var(--pts)"></i><i style="--v:0.386;--c:var(--beam)"></i></div><span class="val">2.55° → 0.39°</span></div>
+  <div class="row"><span>6축 운동<small>가까운 광원 2개</small></span><div class="tr" style="--a:1.878;--b:0.453"><i class="l"></i><i class="g" style="--v:0.944;--c:var(--imu)"></i><i style="--v:1.878;--c:var(--pts)"></i><i style="--v:0.453;--c:var(--beam)"></i></div><span class="val">1.88° → 0.45°</span></div>
+  <div class="row"><span>전후 이동 + 요<small>멀리 떨어진 광원 2개</small></span><div class="tr" style="--a:0.661;--b:0.273"><i class="l"></i><i class="g" style="--v:0.927;--c:var(--imu)"></i><i style="--v:0.661;--c:var(--pts)"></i><i style="--v:0.273;--c:var(--beam)"></i></div><span class="val">0.66° → 0.27°</span></div>
+  <div class="row"><span>좌우 이동 + 요<small>멀리 떨어진 광원 2개</small></span><div class="tr" style="--a:0.699;--b:0.178"><i class="l"></i><i class="g" style="--v:0.924;--c:var(--imu)"></i><i style="--v:0.699;--c:var(--pts)"></i><i style="--v:0.178;--c:var(--beam)"></i></div><span class="val">0.70° → 0.18°</span></div>
+  <div class="row"><span>상하 이동 + 피치<small>멀리 떨어진 광원 2개</small></span><div class="tr" style="--a:1.818;--b:0.652"><i class="l"></i><i class="g" style="--v:0.931;--c:var(--imu)"></i><i style="--v:1.818;--c:var(--pts)"></i><i style="--v:0.652;--c:var(--beam)"></i></div><span class="val">1.82° → 0.65°</span></div>
+  <div class="row"><span>6축 운동<small>멀리 떨어진 광원 2개</small></span><div class="tr" style="--a:0.750;--b:0.286"><i class="l"></i><i class="g" style="--v:0.944;--c:var(--imu)"></i><i style="--v:0.750;--c:var(--pts)"></i><i style="--v:0.286;--c:var(--beam)"></i></div><span class="val">0.75° → 0.29°</span></div>
+  <div class="row ax"><span></span><div><b style="--v:0">0°</b><b style="--v:1">1°</b><b style="--v:2">2°</b><b style="--v:3">3°</b></div><span></span></div>
+  <p class="gap src">중간 안개, 광원 2개, 시드 30개의 자세 RMS 오차 중앙값입니다. 각 줄의 숫자는 점 → 점 + 빛줄기입니다. 출처: <a href="https://github.com/TECH-L1/Tyndall_phenomenon_NAV/blob/main/experiments/h6_sim_estimator/results_h15r/h15r_summary.md">h15r_summary.md</a></p>
+  <details>
+    <summary>여덟 조건의 전체 수치 보기 (위치 포함)</summary>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">운동, 광원</th><th scope="col">자세 °<br>IMU만</th><th scope="col">자세 °<br>+ 점</th><th scope="col">자세 °<br>+ 점 + 빛줄기</th><th scope="col">위치 cm<br>IMU만</th><th scope="col">위치 cm<br>+ 점</th><th scope="col">위치 cm<br>+ 점 + 빛줄기</th></tr></thead>
+      <tbody>
+      <tr><td>전후 이동 + 요, 가까운 광원</td><td>0.93</td><td>0.90</td><td>0.47</td><td>195.0</td><td>2.3</td><td>0.9</td></tr>
+      <tr><td>좌우 이동 + 요, 가까운 광원</td><td>0.92</td><td>2.11</td><td>0.87</td><td>196.9</td><td>6.5</td><td>2.4</td></tr>
+      <tr><td>상하 이동 + 피치, 가까운 광원</td><td>0.93</td><td>2.55</td><td>0.39</td><td>188.0</td><td>8.3</td><td>1.1</td></tr>
+      <tr><td>6축 운동, 가까운 광원</td><td>0.94</td><td>1.88</td><td>0.45</td><td>201.2</td><td>5.2</td><td>1.1</td></tr>
+      <tr><td>전후 이동 + 요, 먼 광원</td><td>0.93</td><td>0.66</td><td>0.27</td><td>195.0</td><td>2.0</td><td>2.4</td></tr>
+      <tr><td>좌우 이동 + 요, 먼 광원</td><td>0.92</td><td>0.70</td><td>0.18</td><td>196.9</td><td>3.1</td><td>3.5</td></tr>
+      <tr><td>상하 이동 + 피치, 먼 광원</td><td>0.93</td><td>1.82</td><td>0.65</td><td>188.0</td><td>6.0</td><td>3.4</td></tr>
+      <tr><td>6축 운동, 먼 광원</td><td>0.94</td><td>0.75</td><td>0.29</td><td>201.2</td><td>2.2</td><td>2.2</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+</div></section>
+
+<section class="fog"><div class="in">
+  <h2>실험 조건</h2>
+  <dl class="spec">
+    <div><dt>장면</dt><dd>Unreal Engine 5.8.2의 체적 안개를 네 가지 농도로 썼습니다. 광원은 최대 4개이고 출발점에서 <span class="nb">1.5–3</span> m 떨어져 있습니다.</dd></div>
+    <div><dt>카메라</dt><dd>스테레오 640 × 400, 20 fps, 화각 90°, 기선 75 mm입니다. 영상에 센서 잡음이 없어 검출값에 0.5 px와 1°의 잡음을 더했습니다.</dd></div>
+    <div><dt>IMU</dt><dd>100 Hz 합성 데이터입니다. 잡음은 ADIS16448을 4시간 기록한 자료에서 가져왔습니다.</dd></div>
+    <div><dt>운동</dt><dd>20초짜리 운동 6종입니다. 위 여덟 조건은 느린 4종(최대 0.19 m/s, 5°/s)이고, 가장 빠른 운동은 15°/s입니다.</dd></div>
+    <div><dt>반복</dt><dd>조건마다 잡음 시드 30개를 썼고, 렌더링한 영상은 같습니다. 매번 약 5 cm, 1°의 초기 오차로 시작합니다.</dd></div>
+    <div><dt>판정 기준</dt><dd>단계마다 실행 전에 기준을 적어 두었고, 기준에 못 미친 결과도 그대로 보고합니다. <a href="https://github.com/TECH-L1/Tyndall_phenomenon_NAV/tree/main/experiments/h6_sim_estimator">프로토콜과 결과</a>에서 볼 수 있습니다.</dd></div>
+  </dl>
+</div></section>
+
+<section><div class="in">
+  <h2>실패하는 조건과 아직 확인하지 못한 것</h2>
+  <ul class="lim">
+    <li><h3>짙은 안개</h3><p>기본 설정에서는 여덟 조건 중 여섯에서 30회 중 <span class="nb">4–14</span>회가 발산했습니다. 광원 검출 잡음을 1 px 대신 3 px로 가정하면 발산은 없어지지만, 중간 안개의 자세 오차가 최대 1.4배 늘었습니다.</p></li>
+    <li><h3>광원 배치에 따라 달라지는 이득</h3><p>두 번째 배치의 광원 2개에서는 빛줄기의 효과가 1.2배 나빠지는 경우부터 3.6배 좋아지는 경우까지 있었습니다. 광원 4개면 점만으로 <span class="nb">0.13–0.31</span>°였고 빛줄기의 효과는 거의 없었습니다.</p></li>
+    <li><h3>광원 중심이 2 px 어긋날 때</h3><p>가까운 광원 2개에서는 검출한 중심이 이만큼만 어긋나도 빛줄기가 오히려 손해였습니다. 광원 4개에서는 이득이 남았습니다. 운동 한 종류로만 시험했습니다.</p></li>
+    <li><h3>측량 정확도</h3><p>시험한 두 운동 중 하나에서는 광원 위치가 5 mm, 빛줄기 축이 1°만 틀려도 빛줄기 이득이 목표에 못 미쳤습니다. 축 오차 0.5°까지는 괜찮았습니다.</p></li>
+    <li><h3>렌더링한 안개의 한계</h3><p>안개 농도는 실제로 잰 값이 아니라 렌더러 설정값입니다. 바닥 무늬를 가리지도 못해서, 일반 영상-관성 항법과는 비교하지 못했습니다.</p></li>
+    <li><h3>실제 촬영 없음</h3><p>다음 단계는 OAK-D 스테레오 카메라 촬영이며, 카메라 재보정을 기다리고 있습니다.</p></li>
+  </ul>
+  <figure class="clip">
+    <video controls muted playsinline preload="none" width="1792" height="600" poster="../poster-high-fog.jpg" src="../media/high-fog-failure.mp4" aria-label="짙은 안개에서 두 번 실행한 결과를 나란히 놓은 영상입니다. 왼쪽은 엉뚱한 곳을 광원으로 짝지어 WRONG으로 표시되고, 오른쪽은 잘못 짝지은 경우가 거의 없습니다."></video>
+    <figcaption>짙은 안개에서 실패하는 이유입니다. 두 실행의 처음 2초를 5배 느리게 보여 줍니다. 왼쪽은 필터가 광원 옆의 밝은 안개를 광원으로 착각하고(WRONG), 오른쪽은 거의 착각하지 않습니다.</figcaption>
+  </figure>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <h2>더 보기</h2>
+  <ul class="links">
+    <li><a href="https://github.com/TECH-L1/Tyndall_phenomenon_NAV">저장소: Tyndall_phenomenon_NAV</a></li>
+    <li><a href="https://github.com/TECH-L1/Tyndall_phenomenon_NAV/blob/main/findings.md">연구 결과 요약 (영어)</a></li>
+    <li><a href="https://github.com/TECH-L1/Tyndall_phenomenon_NAV/blob/main/beam_line_constraint_model.md">빛줄기 측정 모델</a></li>
+    <li><a href="https://github.com/TECH-L1/Tyndall_phenomenon_NAV/tree/main/media/sim">시뮬레이션 영상 전체</a></li>
+  </ul>
+</div></footer>
+<script>
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const v = document.querySelector('video[autoplay]');
+  v.removeAttribute('autoplay');
+  v.pause();
+}
+</script>
+</body>
+</html>

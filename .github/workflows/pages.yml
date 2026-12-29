@@ -33,6 +33,8 @@ jobs:
           cp -r site/. _site/
           cp media/sim/fog_compare_T4_gain6.mp4 _site/media/fog-comparison.mp4
           cp media/sim/T4_medium_2_close_sources_real_imu_noise_seed200_estimators_vs_truth.mp4 _site/media/estimators-vs-truth.mp4
+          cp media/sim/medium_pair_narrow_stereo_overlay.mp4 _site/media/detection.mp4
+          cp media/sim/highfog_T4_first_seconds.mp4 _site/media/high-fog-failure.mp4
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
