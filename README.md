@@ -92,6 +92,7 @@ Korean). The log in this repository stops at #13 (2026-10-02). Documents from H6
 | `literature/survey.md` | Focused literature survey and novelty boundary |
 | `to_human/progress-001.html` | Progress snapshot from 2026-08-28, before the switch to point sources as the primary claim |
 | `image.png` | Annotated view of the earlier haze test scene (robot and light source boxed) |
+| `LICENSE` | BSD 3-Clause Clear License, for the source code only (see [License](#license)) |
 | `CONTRIBUTING.md`, `.github/`, `.pre-commit-config.yaml` | Branch and commit rules, PR template, lint CI, pre-commit hooks |
 
 Each `experiments/*/` folder has a `protocol.md` written before the run and an `analysis.md` written after it.
@@ -200,3 +201,18 @@ sequence and is not needed to reproduce anything above. New captures are also ke
 ## Contributing
 
 See `CONTRIBUTING.md` for branch names, Conventional Commits, and the pre-commit hooks (gitleaks, file size).
+
+## License
+
+The source code in this repository (Python scripts, configuration templates, CI workflows, and the project page's HTML
+and CSS) is released under the [BSD 3-Clause Clear License](LICENSE), copyright (c) 2026 TAEHWAN LEE. You may use,
+modify and redistribute the code, including commercially, as long as you keep the copyright notice and the license text.
+The license grants no patent rights.
+
+It does not cover anything else here: the abstract and manuscript drafts in `paper/`, the other documents and notes,
+the videos, images and figures, the recorded results, and the hardware design files in `구매/`. Please ask before reusing
+those (open an issue).
+
+**한국어:** 라이선스는 소스 코드에만 적용됩니다. 저작권 표시와 라이선스 문구를 남기면 자유롭게 쓰고 고치고 배포할 수 있으며,
+특허 권리는 허락하지 않습니다. 논문 원고(`paper/`), 문서, 영상·그림, 기록된 결과, 하드웨어 설계 파일은 포함되지 않으니
+사용하려면 먼저 이슈로 문의해 주세요.
